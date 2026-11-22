@@ -1,0 +1,2742 @@
+{
+ "settings": {
+  "levels_pct": [
+   100,
+   50,
+   15,
+   5,
+   1,
+   0
+  ],
+  "assay_window_s": 3600.0,
+  "models": {
+   "contact": [
+    {
+     "key": "contact_original",
+     "variant": "contact_original",
+     "ic_set": null,
+     "label": "contact, original"
+    },
+    {
+     "key": "contact_corrected",
+     "variant": "contact_corrected",
+     "ic_set": null,
+     "label": "contact, corrected"
+    }
+   ],
+   "injury": [
+    {
+     "key": "injury_original",
+     "variant": "injury_original",
+     "ic_set": "injury_nominal",
+     "label": "injury, original"
+    },
+    {
+     "key": "injury_original_preinc",
+     "variant": "injury_original",
+     "ic_set": "injury_preincubated",
+     "label": "injury, original with preformed TF-FVIIa (paper Fig 7)"
+    },
+    {
+     "key": "injury_corrected",
+     "variant": "injury_corrected",
+     "ic_set": null,
+     "label": "injury, corrected"
+    }
+   ]
+  }
+ },
+ "failure_checks": [
+  {
+   "key": "phantom_clotting",
+   "claim": "Contact route makes near-normal thrombin at 0% FXII",
+   "original": "contact_original",
+   "corrected": "contact_corrected",
+   "reproduced": true,
+   "still_present_after_correction": false,
+   "detail": "peak at 0% FXII, percent of normal: original 99.5, corrected 0.0, lab 25.2"
+  },
+  {
+   "key": "contact_late_peak",
+   "claim": "Contact route peaks later than the lab in normal plasma",
+   "original": "contact_original",
+   "corrected": "contact_corrected",
+   "reproduced": true,
+   "still_present_after_correction": false,
+   "detail": "time to peak: original 163 s, corrected 138 s, latest lab normal-plasma peak 140 s"
+  },
+  {
+   "key": "fxi_too_sensitive",
+   "claim": "Peak thrombin falls faster with FXI deficiency than in the lab",
+   "original": "contact_original",
+   "corrected": "contact_corrected",
+   "reproduced": true,
+   "still_present_after_correction": false,
+   "detail": "lab minus model peak (percent of normal) at FXI 15/5/1%: original 21.8/34.5/47.0, corrected -4.4/-6.1/-9.3"
+  },
+  {
+   "key": "fviii_excess",
+   "claim": "Too much thrombin at 0% FVIII on the contact route",
+   "original": "contact_original",
+   "corrected": "contact_corrected",
+   "reproduced": true,
+   "still_present_after_correction": false,
+   "detail": "model minus lab peak (percent of normal) at 0% FVIII: original 30.3, corrected -16.7"
+  },
+  {
+   "key": "injury_late_peak",
+   "claim": "Injury route peaks near 1600 s against about 550 s in the lab",
+   "original": "injury_original",
+   "corrected": "injury_corrected",
+   "reproduced": true,
+   "still_present_after_correction": false,
+   "detail": "time to peak: original 1677 s, corrected 522 s, lab 600 s"
+  }
+ ],
+ "known_gaps": [
+  {
+   "key": "severe_hemophilia_contact",
+   "series": "contact_FVIII",
+   "level": 0,
+   "model": "contact_original",
+   "claim": "Severe FVIII deficiency (below 1%) on the contact route is not reproduced",
+   "model_relative": {
+    "peak": 58.07,
+    "time_to_peak": 127.0,
+    "etp": 80.75
+   },
+   "lab_relative": {
+    "peak": 27.79,
+    "time_to_peak": 672.5,
+    "etp": 79.14
+   },
+   "peak_error_pts": 30.28,
+   "time_to_peak_error_pts": -545.5,
+   "etp_error_pts": 1.611
+  },
+  {
+   "key": "severe_hemophilia_contact",
+   "series": "contact_FVIII",
+   "level": 0,
+   "model": "contact_corrected",
+   "claim": "Severe FVIII deficiency (below 1%) on the contact route is not reproduced",
+   "model_relative": {
+    "peak": 11.09,
+    "time_to_peak": 321.0,
+    "etp": 34.9
+   },
+   "lab_relative": {
+    "peak": 27.79,
+    "time_to_peak": 672.5,
+    "etp": 79.14
+   },
+   "peak_error_pts": -16.7,
+   "time_to_peak_error_pts": -351.5,
+   "etp_error_pts": -44.24
+  },
+  {
+   "key": "fxi_zero_contact",
+   "series": "contact_FXI",
+   "level": 0,
+   "model": "contact_original",
+   "claim": "At 0% FXI the lab plasma still makes thrombin; the models make none",
+   "model_relative": {
+    "peak": 0.0212,
+    "time_to_peak": null,
+    "etp": 0.01887
+   },
+   "lab_relative": {
+    "peak": 56.18,
+    "time_to_peak": 416.5,
+    "etp": 84.99
+   },
+   "peak_error_pts": -56.16,
+   "time_to_peak_error_pts": null,
+   "etp_error_pts": -84.97
+  },
+  {
+   "key": "fxi_zero_contact",
+   "series": "contact_FXI",
+   "level": 0,
+   "model": "contact_corrected",
+   "claim": "At 0% FXI the lab plasma still makes thrombin; the models make none",
+   "model_relative": {
+    "peak": 0.0,
+    "time_to_peak": null,
+    "etp": 0.0
+   },
+   "lab_relative": {
+    "peak": 56.18,
+    "time_to_peak": 416.5,
+    "etp": 84.99
+   },
+   "peak_error_pts": -56.18,
+   "time_to_peak_error_pts": null,
+   "etp_error_pts": -84.99
+  },
+  {
+   "key": "fxii_zero_contact",
+   "series": "contact_FXII",
+   "level": 0,
+   "model": "contact_original",
+   "claim": "At 0% FXII the lab plasma still makes some thrombin; the corrected model makes none",
+   "model_relative": {
+    "peak": 99.49,
+    "time_to_peak": 333.1,
+    "etp": 99.6
+   },
+   "lab_relative": {
+    "peak": 25.19,
+    "time_to_peak": 829.6,
+    "etp": 64.77
+   },
+   "peak_error_pts": 74.3,
+   "time_to_peak_error_pts": -496.5,
+   "etp_error_pts": 34.83
+  },
+  {
+   "key": "fxii_zero_contact",
+   "series": "contact_FXII",
+   "level": 0,
+   "model": "contact_corrected",
+   "claim": "At 0% FXII the lab plasma still makes some thrombin; the corrected model makes none",
+   "model_relative": {
+    "peak": 0.0,
+    "time_to_peak": null,
+    "etp": 0.0
+   },
+   "lab_relative": {
+    "peak": 25.19,
+    "time_to_peak": 829.6,
+    "etp": 64.77
+   },
+   "peak_error_pts": -25.19,
+   "time_to_peak_error_pts": null,
+   "etp_error_pts": -64.77
+  }
+ ],
+ "summary": [
+  {
+   "series": "contact_FVIII",
+   "model": "contact_corrected",
+   "peak_mae_pts": 10.39,
+   "time_to_peak_mae_pts": 74.92,
+   "etp_mae_pts": 23.47,
+   "lag_time_mae_s": 79.65,
+   "curve_rmse_nM": 51.98,
+   "n_undefined": 0
+  },
+  {
+   "series": "contact_FVIII",
+   "model": "contact_original",
+   "peak_mae_pts": 13.65,
+   "time_to_peak_mae_pts": 134.2,
+   "etp_mae_pts": 14.9,
+   "lag_time_mae_s": 82.06,
+   "curve_rmse_nM": 60.65,
+   "n_undefined": 0
+  },
+  {
+   "series": "contact_FXI",
+   "model": "contact_corrected",
+   "peak_mae_pts": 16.03,
+   "time_to_peak_mae_pts": 10.69,
+   "etp_mae_pts": 22.93,
+   "lag_time_mae_s": 97.24,
+   "curve_rmse_nM": 60.9,
+   "n_undefined": 1
+  },
+  {
+   "series": "contact_FXI",
+   "model": "contact_original",
+   "peak_mae_pts": 32.45,
+   "time_to_peak_mae_pts": 95.78,
+   "etp_mae_pts": 37.5,
+   "lag_time_mae_s": 230.3,
+   "curve_rmse_nM": 89.9,
+   "n_undefined": 1
+  },
+  {
+   "series": "contact_FXII",
+   "model": "contact_corrected",
+   "peak_mae_pts": 12.68,
+   "time_to_peak_mae_pts": 25.74,
+   "etp_mae_pts": 17.57,
+   "lag_time_mae_s": 80.53,
+   "curve_rmse_nM": 54.53,
+   "n_undefined": 1
+  },
+  {
+   "series": "contact_FXII",
+   "model": "contact_original",
+   "peak_mae_pts": 23.33,
+   "time_to_peak_mae_pts": 123.5,
+   "etp_mae_pts": 12.1,
+   "lag_time_mae_s": 93.46,
+   "curve_rmse_nM": 64.59,
+   "n_undefined": 0
+  },
+  {
+   "series": "injury_FVIII",
+   "model": "injury_corrected",
+   "peak_mae_pts": 4.662,
+   "time_to_peak_mae_pts": 9.586,
+   "etp_mae_pts": 2.455,
+   "lag_time_mae_s": 28.04,
+   "curve_rmse_nM": 14.06,
+   "n_undefined": 0
+  },
+  {
+   "series": "injury_FVIII",
+   "model": "injury_original",
+   "peak_mae_pts": 7.924,
+   "time_to_peak_mae_pts": 10.92,
+   "etp_mae_pts": 13.94,
+   "lag_time_mae_s": 1364.0,
+   "curve_rmse_nM": 22.17,
+   "n_undefined": 1
+  },
+  {
+   "series": "injury_FVIII",
+   "model": "injury_original_preinc",
+   "peak_mae_pts": 7.335,
+   "time_to_peak_mae_pts": 45.55,
+   "etp_mae_pts": 9.385,
+   "lag_time_mae_s": 61.4,
+   "curve_rmse_nM": 13.8,
+   "n_undefined": 0
+  }
+ ],
+ "scenarios": [
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 100,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XI",
+    "level": 1.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 134.9,
+    "time_to_peak": 163.0,
+    "peak": 602.7,
+    "etp": 65380.0
+   },
+   "lab_measures": {
+    "lag_time": 42.28,
+    "time_to_peak": 120.0,
+    "peak": 599.2,
+    "etp": 116300.0
+   },
+   "model_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "lab_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "error": {
+    "peak_pts": 0.0,
+    "time_to_peak_pts": 0.0,
+    "etp_pts": 0.0,
+    "lag_time_s": 92.62,
+    "curve_rmse_nM": 75.26
+   }
+  },
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 50,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XI",
+    "level": 0.5,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 175.4,
+    "time_to_peak": 211.0,
+    "peak": 559.3,
+    "etp": 62720.0
+   },
+   "lab_measures": {
+    "lag_time": 44.68,
+    "time_to_peak": 139.8,
+    "peak": 572.4,
+    "etp": 123200.0
+   },
+   "model_relative": {
+    "peak": 92.8,
+    "time_to_peak": 129.4,
+    "etp": 95.93
+   },
+   "lab_relative": {
+    "peak": 95.53,
+    "time_to_peak": 116.5,
+    "etp": 106.0
+   },
+   "error": {
+    "peak_pts": -2.729,
+    "time_to_peak_pts": 12.95,
+    "etp_pts": -10.08,
+    "lag_time_s": 130.7,
+    "curve_rmse_nM": 85.4
+   }
+  },
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 15,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XI",
+    "level": 0.15,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 262.2,
+    "time_to_peak": 319.0,
+    "peak": 436.2,
+    "etp": 55790.0
+   },
+   "lab_measures": {
+    "lag_time": 67.22,
+    "time_to_peak": 160.2,
+    "peak": 564.2,
+    "etp": 125500.0
+   },
+   "model_relative": {
+    "peak": 72.37,
+    "time_to_peak": 195.7,
+    "etp": 85.33
+   },
+   "lab_relative": {
+    "peak": 94.17,
+    "time_to_peak": 133.5,
+    "etp": 107.9
+   },
+   "error": {
+    "peak_pts": -21.8,
+    "time_to_peak_pts": 62.21,
+    "etp_pts": -22.58,
+    "lag_time_s": 195.0,
+    "curve_rmse_nM": 98.76
+   }
+  },
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 5,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XI",
+    "level": 0.05,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 364.3,
+    "time_to_peak": 442.0,
+    "peak": 338.5,
+    "etp": 49580.0
+   },
+   "lab_measures": {
+    "lag_time": 97.21,
+    "time_to_peak": 199.8,
+    "peak": 543.4,
+    "etp": 121800.0
+   },
+   "model_relative": {
+    "peak": 56.16,
+    "time_to_peak": 271.2,
+    "etp": 75.83
+   },
+   "lab_relative": {
+    "peak": 90.69,
+    "time_to_peak": 166.5,
+    "etp": 104.8
+   },
+   "error": {
+    "peak_pts": -34.54,
+    "time_to_peak_pts": 104.7,
+    "etp_pts": -28.93,
+    "lag_time_s": 267.1,
+    "curve_rmse_nM": 102.1
+   }
+  },
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 1,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XI",
+    "level": 0.01,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 595.3,
+    "time_to_peak": 712.0,
+    "peak": 214.4,
+    "etp": 39720.0
+   },
+   "lab_measures": {
+    "lag_time": 129.3,
+    "time_to_peak": 280.2,
+    "peak": 495.0,
+    "etp": 118300.0
+   },
+   "model_relative": {
+    "peak": 35.58,
+    "time_to_peak": 436.8,
+    "etp": 60.75
+   },
+   "lab_relative": {
+    "peak": 82.61,
+    "time_to_peak": 233.5,
+    "etp": 101.7
+   },
+   "error": {
+    "peak_pts": -47.03,
+    "time_to_peak_pts": 203.3,
+    "etp_pts": -40.96,
+    "lag_time_s": 465.9,
+    "curve_rmse_nM": 101.3
+   }
+  },
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 0,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XI",
+    "level": 0.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": null,
+    "time_to_peak": null,
+    "peak": 0.1278,
+    "etp": 12.34
+   },
+   "lab_measures": {
+    "lag_time": 239.9,
+    "time_to_peak": 499.8,
+    "peak": 336.6,
+    "etp": 98820.0
+   },
+   "model_relative": {
+    "peak": 0.0212,
+    "time_to_peak": null,
+    "etp": 0.01887
+   },
+   "lab_relative": {
+    "peak": 56.18,
+    "time_to_peak": 416.5,
+    "etp": 84.99
+   },
+   "error": {
+    "peak_pts": -56.16,
+    "time_to_peak_pts": null,
+    "etp_pts": -84.97,
+    "lag_time_s": null,
+    "curve_rmse_nM": 76.55
+   }
+  },
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 100,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XI",
+    "level": 1.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 119.1,
+    "time_to_peak": 138.0,
+    "peak": 673.3,
+    "etp": 69480.0
+   },
+   "lab_measures": {
+    "lag_time": 42.28,
+    "time_to_peak": 120.0,
+    "peak": 599.2,
+    "etp": 116300.0
+   },
+   "model_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "lab_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "error": {
+    "peak_pts": -1.421e-14,
+    "time_to_peak_pts": 0.0,
+    "etp_pts": 0.0,
+    "lag_time_s": 76.79,
+    "curve_rmse_nM": 64.92
+   }
+  },
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 50,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XI",
+    "level": 0.5,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 131.5,
+    "time_to_peak": 151.0,
+    "peak": 671.2,
+    "etp": 69260.0
+   },
+   "lab_measures": {
+    "lag_time": 44.68,
+    "time_to_peak": 139.8,
+    "peak": 572.4,
+    "etp": 123200.0
+   },
+   "model_relative": {
+    "peak": 99.69,
+    "time_to_peak": 109.4,
+    "etp": 99.68
+   },
+   "lab_relative": {
+    "peak": 95.53,
+    "time_to_peak": 116.5,
+    "etp": 106.0
+   },
+   "error": {
+    "peak_pts": 4.161,
+    "time_to_peak_pts": -7.08,
+    "etp_pts": -6.319,
+    "lag_time_s": 86.79,
+    "curve_rmse_nM": 56.64
+   }
+  },
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 15,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XI",
+    "level": 0.15,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 159.1,
+    "time_to_peak": 180.0,
+    "peak": 663.9,
+    "etp": 68660.0
+   },
+   "lab_measures": {
+    "lag_time": 67.22,
+    "time_to_peak": 160.2,
+    "peak": 564.2,
+    "etp": 125500.0
+   },
+   "model_relative": {
+    "peak": 98.6,
+    "time_to_peak": 130.4,
+    "etp": 98.81
+   },
+   "lab_relative": {
+    "peak": 94.17,
+    "time_to_peak": 133.5,
+    "etp": 107.9
+   },
+   "error": {
+    "peak_pts": 4.431,
+    "time_to_peak_pts": -3.065,
+    "etp_pts": -9.094,
+    "lag_time_s": 91.84,
+    "curve_rmse_nM": 61.97
+   }
+  },
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 5,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XI",
+    "level": 0.05,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 192.9,
+    "time_to_peak": 215.0,
+    "peak": 651.7,
+    "etp": 67800.0
+   },
+   "lab_measures": {
+    "lag_time": 97.21,
+    "time_to_peak": 199.8,
+    "peak": 543.4,
+    "etp": 121800.0
+   },
+   "model_relative": {
+    "peak": 96.79,
+    "time_to_peak": 155.8,
+    "etp": 97.59
+   },
+   "lab_relative": {
+    "peak": 90.69,
+    "time_to_peak": 166.5,
+    "etp": 104.8
+   },
+   "error": {
+    "peak_pts": 6.092,
+    "time_to_peak_pts": -10.7,
+    "etp_pts": -7.174,
+    "lag_time_s": 95.69,
+    "curve_rmse_nM": 56.95
+   }
+  },
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 1,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XI",
+    "level": 0.01,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 264.5,
+    "time_to_peak": 292.0,
+    "peak": 618.8,
+    "etp": 65760.0
+   },
+   "lab_measures": {
+    "lag_time": 129.3,
+    "time_to_peak": 280.2,
+    "peak": 495.0,
+    "etp": 118300.0
+   },
+   "model_relative": {
+    "peak": 91.9,
+    "time_to_peak": 211.6,
+    "etp": 94.64
+   },
+   "lab_relative": {
+    "peak": 82.61,
+    "time_to_peak": 233.5,
+    "etp": 101.7
+   },
+   "error": {
+    "peak_pts": 9.284,
+    "time_to_peak_pts": -21.91,
+    "etp_pts": -7.075,
+    "lag_time_s": 135.1,
+    "curve_rmse_nM": 48.37
+   }
+  },
+  {
+   "series": "contact_FXI",
+   "route": "contact",
+   "factor": "XI",
+   "level": 0,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XI",
+    "level": 0.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": null,
+    "time_to_peak": null,
+    "peak": 0.0,
+    "etp": 0.0
+   },
+   "lab_measures": {
+    "lag_time": 239.9,
+    "time_to_peak": 499.8,
+    "peak": 336.6,
+    "etp": 98820.0
+   },
+   "model_relative": {
+    "peak": 0.0,
+    "time_to_peak": null,
+    "etp": 0.0
+   },
+   "lab_relative": {
+    "peak": 56.18,
+    "time_to_peak": 416.5,
+    "etp": 84.99
+   },
+   "error": {
+    "peak_pts": -56.18,
+    "time_to_peak_pts": null,
+    "etp_pts": -84.99,
+    "lag_time_s": null,
+    "curve_rmse_nM": 76.55
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 100,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XII",
+    "level": 1.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 134.9,
+    "time_to_peak": 163.0,
+    "peak": 602.7,
+    "etp": 65380.0
+   },
+   "lab_measures": {
+    "lag_time": 44.87,
+    "time_to_peak": 139.8,
+    "peak": 574.6,
+    "etp": 126400.0
+   },
+   "model_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "lab_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "error": {
+    "peak_pts": 0.0,
+    "time_to_peak_pts": 0.0,
+    "etp_pts": 0.0,
+    "lag_time_s": 90.03,
+    "curve_rmse_nM": 72.4
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 50,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XII",
+    "level": 0.5,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 147.1,
+    "time_to_peak": 176.0,
+    "peak": 602.5,
+    "etp": 65330.0
+   },
+   "lab_measures": {
+    "lag_time": 53.14,
+    "time_to_peak": 160.2,
+    "peak": 569.8,
+    "etp": 136100.0
+   },
+   "model_relative": {
+    "peak": 99.96,
+    "time_to_peak": 108.0,
+    "etp": 99.93
+   },
+   "lab_relative": {
+    "peak": 99.16,
+    "time_to_peak": 114.6,
+    "etp": 107.7
+   },
+   "error": {
+    "peak_pts": 0.7959,
+    "time_to_peak_pts": -6.617,
+    "etp_pts": -7.755,
+    "lag_time_s": 94.0,
+    "curve_rmse_nM": 68.28
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 15,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XII",
+    "level": 0.15,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 174.0,
+    "time_to_peak": 202.0,
+    "peak": 601.6,
+    "etp": 65260.0
+   },
+   "lab_measures": {
+    "lag_time": 72.28,
+    "time_to_peak": 199.8,
+    "peak": 532.5,
+    "etp": 130500.0
+   },
+   "model_relative": {
+    "peak": 99.81,
+    "time_to_peak": 123.9,
+    "etp": 99.81
+   },
+   "lab_relative": {
+    "peak": 92.67,
+    "time_to_peak": 142.9,
+    "etp": 103.3
+   },
+   "error": {
+    "peak_pts": 7.135,
+    "time_to_peak_pts": -18.99,
+    "etp_pts": -3.452,
+    "lag_time_s": 101.7,
+    "curve_rmse_nM": 59.54
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 5,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XII",
+    "level": 0.05,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 204.5,
+    "time_to_peak": 233.0,
+    "peak": 601.0,
+    "etp": 65200.0
+   },
+   "lab_measures": {
+    "lag_time": 94.0,
+    "time_to_peak": 240.0,
+    "peak": 496.7,
+    "etp": 121300.0
+   },
+   "model_relative": {
+    "peak": 99.71,
+    "time_to_peak": 142.9,
+    "etp": 99.72
+   },
+   "lab_relative": {
+    "peak": 86.44,
+    "time_to_peak": 171.7,
+    "etp": 96.0
+   },
+   "error": {
+    "peak_pts": 13.26,
+    "time_to_peak_pts": -28.73,
+    "etp_pts": 3.724,
+    "lag_time_s": 110.5,
+    "curve_rmse_nM": 46.54
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 1,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XII",
+    "level": 0.01,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 259.6,
+    "time_to_peak": 288.0,
+    "peak": 600.2,
+    "etp": 65150.0
+   },
+   "lab_measures": {
+    "lag_time": 156.5,
+    "time_to_peak": 340.2,
+    "peak": 450.6,
+    "etp": 112400.0
+   },
+   "model_relative": {
+    "peak": 99.58,
+    "time_to_peak": 176.7,
+    "etp": 99.65
+   },
+   "lab_relative": {
+    "peak": 78.41,
+    "time_to_peak": 243.3,
+    "etp": 88.93
+   },
+   "error": {
+    "peak_pts": 21.16,
+    "time_to_peak_pts": -66.66,
+    "etp_pts": 10.72,
+    "lag_time_s": 103.1,
+    "curve_rmse_nM": 56.13
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 0,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "XII",
+    "level": 0.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 514.6,
+    "time_to_peak": 543.0,
+    "peak": 599.7,
+    "etp": 65120.0
+   },
+   "lab_measures": {
+    "lag_time": 453.2,
+    "time_to_peak": 1160.0,
+    "peak": 144.8,
+    "etp": 81870.0
+   },
+   "model_relative": {
+    "peak": 99.49,
+    "time_to_peak": 333.1,
+    "etp": 99.6
+   },
+   "lab_relative": {
+    "peak": 25.19,
+    "time_to_peak": 829.6,
+    "etp": 64.77
+   },
+   "error": {
+    "peak_pts": 74.3,
+    "time_to_peak_pts": -496.5,
+    "etp_pts": 34.83,
+    "lag_time_s": 61.33,
+    "curve_rmse_nM": 84.65
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 100,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XII",
+    "level": 1.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 119.1,
+    "time_to_peak": 138.0,
+    "peak": 673.3,
+    "etp": 69480.0
+   },
+   "lab_measures": {
+    "lag_time": 44.87,
+    "time_to_peak": 139.8,
+    "peak": 574.6,
+    "etp": 126400.0
+   },
+   "model_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "lab_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "error": {
+    "peak_pts": -1.421e-14,
+    "time_to_peak_pts": 0.0,
+    "etp_pts": 0.0,
+    "lag_time_s": 74.2,
+    "curve_rmse_nM": 62.32
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 50,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XII",
+    "level": 0.5,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 127.7,
+    "time_to_peak": 147.0,
+    "peak": 672.7,
+    "etp": 69380.0
+   },
+   "lab_measures": {
+    "lag_time": 53.14,
+    "time_to_peak": 160.2,
+    "peak": 569.8,
+    "etp": 136100.0
+   },
+   "model_relative": {
+    "peak": 99.9,
+    "time_to_peak": 106.5,
+    "etp": 99.85
+   },
+   "lab_relative": {
+    "peak": 99.16,
+    "time_to_peak": 114.6,
+    "etp": 107.7
+   },
+   "error": {
+    "peak_pts": 0.7363,
+    "time_to_peak_pts": -8.071,
+    "etp_pts": -7.828,
+    "lag_time_s": 74.57,
+    "curve_rmse_nM": 53.32
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 15,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XII",
+    "level": 0.15,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 150.5,
+    "time_to_peak": 170.0,
+    "peak": 669.9,
+    "etp": 69120.0
+   },
+   "lab_measures": {
+    "lag_time": 72.28,
+    "time_to_peak": 199.8,
+    "peak": 532.5,
+    "etp": 130500.0
+   },
+   "model_relative": {
+    "peak": 99.49,
+    "time_to_peak": 123.2,
+    "etp": 99.47
+   },
+   "lab_relative": {
+    "peak": 92.67,
+    "time_to_peak": 142.9,
+    "etp": 103.3
+   },
+   "error": {
+    "peak_pts": 6.818,
+    "time_to_peak_pts": -19.73,
+    "etp_pts": -3.787,
+    "lag_time_s": 78.24,
+    "curve_rmse_nM": 46.19
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 5,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XII",
+    "level": 0.05,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 181.0,
+    "time_to_peak": 201.0,
+    "peak": 664.9,
+    "etp": 68710.0
+   },
+   "lab_measures": {
+    "lag_time": 94.0,
+    "time_to_peak": 240.0,
+    "peak": 496.7,
+    "etp": 121300.0
+   },
+   "model_relative": {
+    "peak": 98.75,
+    "time_to_peak": 145.7,
+    "etp": 98.89
+   },
+   "lab_relative": {
+    "peak": 86.44,
+    "time_to_peak": 171.7,
+    "etp": 96.0
+   },
+   "error": {
+    "peak_pts": 12.3,
+    "time_to_peak_pts": -26.02,
+    "etp_pts": 2.889,
+    "lag_time_s": 86.99,
+    "curve_rmse_nM": 48.86
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 1,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XII",
+    "level": 0.01,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 245.1,
+    "time_to_peak": 268.0,
+    "peak": 651.7,
+    "etp": 67760.0
+   },
+   "lab_measures": {
+    "lag_time": 156.5,
+    "time_to_peak": 340.2,
+    "peak": 450.6,
+    "etp": 112400.0
+   },
+   "model_relative": {
+    "peak": 96.79,
+    "time_to_peak": 194.2,
+    "etp": 97.52
+   },
+   "lab_relative": {
+    "peak": 78.41,
+    "time_to_peak": 243.3,
+    "etp": 88.93
+   },
+   "error": {
+    "peak_pts": 18.37,
+    "time_to_peak_pts": -49.14,
+    "etp_pts": 8.588,
+    "lag_time_s": 88.65,
+    "curve_rmse_nM": 71.42
+   }
+  },
+  {
+   "series": "contact_FXII",
+   "route": "contact",
+   "factor": "XII",
+   "level": 0,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "XII",
+    "level": 0.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": null,
+    "time_to_peak": null,
+    "peak": 0.0,
+    "etp": 0.0
+   },
+   "lab_measures": {
+    "lag_time": 453.2,
+    "time_to_peak": 1160.0,
+    "peak": 144.8,
+    "etp": 81870.0
+   },
+   "model_relative": {
+    "peak": 0.0,
+    "time_to_peak": null,
+    "etp": 0.0
+   },
+   "lab_relative": {
+    "peak": 25.19,
+    "time_to_peak": 829.6,
+    "etp": 64.77
+   },
+   "error": {
+    "peak_pts": -25.19,
+    "time_to_peak_pts": null,
+    "etp_pts": -64.77,
+    "lag_time_s": null,
+    "curve_rmse_nM": 45.09
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 100,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "VIII",
+    "level": 1.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 134.9,
+    "time_to_peak": 163.0,
+    "peak": 602.7,
+    "etp": 65380.0
+   },
+   "lab_measures": {
+    "lag_time": 44.06,
+    "time_to_peak": 139.8,
+    "peak": 540.7,
+    "etp": 120500.0
+   },
+   "model_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "lab_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "error": {
+    "peak_pts": 0.0,
+    "time_to_peak_pts": 0.0,
+    "etp_pts": 0.0,
+    "lag_time_s": 90.84,
+    "curve_rmse_nM": 66.91
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 50,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "VIII",
+    "level": 0.5,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 136.5,
+    "time_to_peak": 170.0,
+    "peak": 567.8,
+    "etp": 63570.0
+   },
+   "lab_measures": {
+    "lag_time": 53.97,
+    "time_to_peak": 160.2,
+    "peak": 517.7,
+    "etp": 132100.0
+   },
+   "model_relative": {
+    "peak": 94.2,
+    "time_to_peak": 104.3,
+    "etp": 97.23
+   },
+   "lab_relative": {
+    "peak": 95.75,
+    "time_to_peak": 114.6,
+    "etp": 109.6
+   },
+   "error": {
+    "peak_pts": -1.551,
+    "time_to_peak_pts": -10.3,
+    "etp_pts": -12.36,
+    "lag_time_s": 82.49,
+    "curve_rmse_nM": 60.7
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 15,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "VIII",
+    "level": 0.15,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 138.1,
+    "time_to_peak": 184.0,
+    "peak": 489.0,
+    "etp": 59880.0
+   },
+   "lab_measures": {
+    "lag_time": 60.03,
+    "time_to_peak": 180.0,
+    "peak": 479.3,
+    "etp": 133800.0
+   },
+   "model_relative": {
+    "peak": 81.12,
+    "time_to_peak": 112.9,
+    "etp": 91.59
+   },
+   "lab_relative": {
+    "peak": 88.65,
+    "time_to_peak": 128.8,
+    "etp": 111.0
+   },
+   "error": {
+    "peak_pts": -7.53,
+    "time_to_peak_pts": -15.87,
+    "etp_pts": -19.39,
+    "lag_time_s": 78.09,
+    "curve_rmse_nM": 53.86
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 5,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "VIII",
+    "level": 0.05,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 138.7,
+    "time_to_peak": 195.0,
+    "peak": 422.8,
+    "etp": 56680.0
+   },
+   "lab_measures": {
+    "lag_time": 76.08,
+    "time_to_peak": 199.8,
+    "peak": 452.9,
+    "etp": 127500.0
+   },
+   "model_relative": {
+    "peak": 70.15,
+    "time_to_peak": 119.6,
+    "etp": 86.69
+   },
+   "lab_relative": {
+    "peak": 83.75,
+    "time_to_peak": 142.9,
+    "etp": 105.8
+   },
+   "error": {
+    "peak_pts": -13.61,
+    "time_to_peak_pts": -23.29,
+    "etp_pts": -19.06,
+    "lag_time_s": 62.67,
+    "curve_rmse_nM": 47.54
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 1,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "VIII",
+    "level": 0.01,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 139.0,
+    "time_to_peak": 203.0,
+    "peak": 369.7,
+    "etp": 53900.0
+   },
+   "lab_measures": {
+    "lag_time": 118.1,
+    "time_to_peak": 280.2,
+    "peak": 414.3,
+    "etp": 126000.0
+   },
+   "model_relative": {
+    "peak": 61.34,
+    "time_to_peak": 124.5,
+    "etp": 82.44
+   },
+   "lab_relative": {
+    "peak": 76.63,
+    "time_to_peak": 200.4,
+    "etp": 104.5
+   },
+   "error": {
+    "peak_pts": -15.29,
+    "time_to_peak_pts": -75.89,
+    "etp_pts": -22.07,
+    "lag_time_s": 20.98,
+    "curve_rmse_nM": 63.59
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 0,
+   "model": "contact_original",
+   "scenario": {
+    "variant": "contact_original",
+    "factor": "VIII",
+    "level": 0.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 139.1,
+    "time_to_peak": 207.0,
+    "peak": 350.0,
+    "etp": 52790.0
+   },
+   "lab_measures": {
+    "lag_time": 296.4,
+    "time_to_peak": 940.2,
+    "peak": 150.3,
+    "etp": 95390.0
+   },
+   "model_relative": {
+    "peak": 58.07,
+    "time_to_peak": 127.0,
+    "etp": 80.75
+   },
+   "lab_relative": {
+    "peak": 27.79,
+    "time_to_peak": 672.5,
+    "etp": 79.14
+   },
+   "error": {
+    "peak_pts": 30.28,
+    "time_to_peak_pts": -545.5,
+    "etp_pts": 1.611,
+    "lag_time_s": -157.3,
+    "curve_rmse_nM": 71.31
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 100,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "VIII",
+    "level": 1.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 119.1,
+    "time_to_peak": 138.0,
+    "peak": 673.3,
+    "etp": 69480.0
+   },
+   "lab_measures": {
+    "lag_time": 44.06,
+    "time_to_peak": 139.8,
+    "peak": 540.7,
+    "etp": 120500.0
+   },
+   "model_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "lab_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "error": {
+    "peak_pts": -1.421e-14,
+    "time_to_peak_pts": 0.0,
+    "etp_pts": 0.0,
+    "lag_time_s": 75.01,
+    "curve_rmse_nM": 57.37
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 50,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "VIII",
+    "level": 0.5,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 131.0,
+    "time_to_peak": 152.0,
+    "peak": 661.6,
+    "etp": 68670.0
+   },
+   "lab_measures": {
+    "lag_time": 53.97,
+    "time_to_peak": 160.2,
+    "peak": 517.7,
+    "etp": 132100.0
+   },
+   "model_relative": {
+    "peak": 98.25,
+    "time_to_peak": 110.1,
+    "etp": 98.83
+   },
+   "lab_relative": {
+    "peak": 95.75,
+    "time_to_peak": 114.6,
+    "etp": 109.6
+   },
+   "error": {
+    "peak_pts": 2.503,
+    "time_to_peak_pts": -4.447,
+    "etp_pts": -10.77,
+    "lag_time_s": 76.99,
+    "curve_rmse_nM": 52.81
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 15,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "VIII",
+    "level": 0.15,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 153.3,
+    "time_to_peak": 181.0,
+    "peak": 614.9,
+    "etp": 66000.0
+   },
+   "lab_measures": {
+    "lag_time": 60.03,
+    "time_to_peak": 180.0,
+    "peak": 479.3,
+    "etp": 133800.0
+   },
+   "model_relative": {
+    "peak": 91.32,
+    "time_to_peak": 131.2,
+    "etp": 94.99
+   },
+   "lab_relative": {
+    "peak": 88.65,
+    "time_to_peak": 128.8,
+    "etp": 111.0
+   },
+   "error": {
+    "peak_pts": 2.673,
+    "time_to_peak_pts": 2.404,
+    "etp_pts": -15.99,
+    "lag_time_s": 93.32,
+    "curve_rmse_nM": 57.58
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 5,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "VIII",
+    "level": 0.05,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 173.8,
+    "time_to_peak": 214.0,
+    "peak": 524.8,
+    "etp": 61730.0
+   },
+   "lab_measures": {
+    "lag_time": 76.08,
+    "time_to_peak": 199.8,
+    "peak": 452.9,
+    "etp": 127500.0
+   },
+   "model_relative": {
+    "peak": 77.94,
+    "time_to_peak": 155.1,
+    "etp": 88.85
+   },
+   "lab_relative": {
+    "peak": 83.75,
+    "time_to_peak": 142.9,
+    "etp": 105.8
+   },
+   "error": {
+    "peak_pts": -5.811,
+    "time_to_peak_pts": 12.15,
+    "etp_pts": -16.9,
+    "lag_time_s": 97.69,
+    "curve_rmse_nM": 51.11
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 1,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "VIII",
+    "level": 0.01,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 200.1,
+    "time_to_peak": 271.0,
+    "peak": 352.6,
+    "etp": 52140.0
+   },
+   "lab_measures": {
+    "lag_time": 118.1,
+    "time_to_peak": 280.2,
+    "peak": 414.3,
+    "etp": 126000.0
+   },
+   "model_relative": {
+    "peak": 52.37,
+    "time_to_peak": 196.4,
+    "etp": 75.03
+   },
+   "lab_relative": {
+    "peak": 76.63,
+    "time_to_peak": 200.4,
+    "etp": 104.5
+   },
+   "error": {
+    "peak_pts": -24.25,
+    "time_to_peak_pts": -4.052,
+    "etp_pts": -29.47,
+    "lag_time_s": 82.02,
+    "curve_rmse_nM": 46.28
+   }
+  },
+  {
+   "series": "contact_FVIII",
+   "route": "contact",
+   "factor": "VIII",
+   "level": 0,
+   "model": "contact_corrected",
+   "scenario": {
+    "variant": "contact_corrected",
+    "factor": "VIII",
+    "level": 0.0,
+    "ic_set": "contact",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 243.5,
+    "time_to_peak": 443.0,
+    "peak": 74.66,
+    "etp": 24250.0
+   },
+   "lab_measures": {
+    "lag_time": 296.4,
+    "time_to_peak": 940.2,
+    "peak": 150.3,
+    "etp": 95390.0
+   },
+   "model_relative": {
+    "peak": 11.09,
+    "time_to_peak": 321.0,
+    "etp": 34.9
+   },
+   "lab_relative": {
+    "peak": 27.79,
+    "time_to_peak": 672.5,
+    "etp": 79.14
+   },
+   "error": {
+    "peak_pts": -16.7,
+    "time_to_peak_pts": -351.5,
+    "etp_pts": -44.24,
+    "lag_time_s": -52.87,
+    "curve_rmse_nM": 46.75
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 100,
+   "model": "injury_original",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 1.0,
+    "ic_set": "injury_nominal",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 1460.0,
+    "time_to_peak": 1677.0,
+    "peak": 57.73,
+    "etp": 19740.0
+   },
+   "lab_measures": {
+    "lag_time": 331.9,
+    "time_to_peak": 600.0,
+    "peak": 168.3,
+    "etp": 69850.0
+   },
+   "model_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "lab_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "error": {
+    "peak_pts": 0.0,
+    "time_to_peak_pts": 0.0,
+    "etp_pts": 0.0,
+    "lag_time_s": 1128.0,
+    "curve_rmse_nM": 49.8
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 50,
+   "model": "injury_original",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 0.5,
+    "ic_set": "injury_nominal",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 1690.0,
+    "time_to_peak": 1926.0,
+    "peak": 37.22,
+    "etp": 15440.0
+   },
+   "lab_measures": {
+    "lag_time": 423.3,
+    "time_to_peak": 760.2,
+    "peak": 100.9,
+    "etp": 59840.0
+   },
+   "model_relative": {
+    "peak": 64.48,
+    "time_to_peak": 114.8,
+    "etp": 78.24
+   },
+   "lab_relative": {
+    "peak": 59.98,
+    "time_to_peak": 126.7,
+    "etp": 85.68
+   },
+   "error": {
+    "peak_pts": 4.497,
+    "time_to_peak_pts": -11.85,
+    "etp_pts": -7.44,
+    "lag_time_s": 1266.0,
+    "curve_rmse_nM": 36.3
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 15,
+   "model": "injury_original",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 0.15,
+    "ic_set": "injury_nominal",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 2222.0,
+    "time_to_peak": 2400.0,
+    "peak": 13.09,
+    "etp": 8622.0
+   },
+   "lab_measures": {
+    "lag_time": 522.6,
+    "time_to_peak": 960.0,
+    "peak": 53.85,
+    "etp": 39850.0
+   },
+   "model_relative": {
+    "peak": 22.67,
+    "time_to_peak": 143.1,
+    "etp": 43.68
+   },
+   "lab_relative": {
+    "peak": 32.0,
+    "time_to_peak": 160.0,
+    "etp": 57.05
+   },
+   "error": {
+    "peak_pts": -9.328,
+    "time_to_peak_pts": -16.89,
+    "etp_pts": -13.37,
+    "lag_time_s": 1699.0,
+    "curve_rmse_nM": 21.39
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 5,
+   "model": "injury_original",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 0.05,
+    "ic_set": "injury_nominal",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": null,
+    "time_to_peak": 2857.0,
+    "peak": 4.02,
+    "etp": 4081.0
+   },
+   "lab_measures": {
+    "lag_time": 644.6,
+    "time_to_peak": 1100.0,
+    "peak": 29.86,
+    "etp": 24590.0
+   },
+   "model_relative": {
+    "peak": 6.964,
+    "time_to_peak": 170.4,
+    "etp": 20.67
+   },
+   "lab_relative": {
+    "peak": 17.75,
+    "time_to_peak": 183.3,
+    "etp": 35.2
+   },
+   "error": {
+    "peak_pts": -10.78,
+    "time_to_peak_pts": -12.94,
+    "etp_pts": -14.53,
+    "lag_time_s": null,
+    "curve_rmse_nM": 12.35
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 1,
+   "model": "injury_original",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 0.01,
+    "ic_set": "injury_nominal",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": null,
+    "time_to_peak": 3488.0,
+    "peak": 1.008,
+    "etp": 1048.0
+   },
+   "lab_measures": {
+    "lag_time": 837.4,
+    "time_to_peak": 1260.0,
+    "peak": 17.63,
+    "etp": 16890.0
+   },
+   "model_relative": {
+    "peak": 1.747,
+    "time_to_peak": 208.0,
+    "etp": 5.309
+   },
+   "lab_relative": {
+    "peak": 10.48,
+    "time_to_peak": 210.0,
+    "etp": 24.18
+   },
+   "error": {
+    "peak_pts": -8.728,
+    "time_to_peak_pts": -2.01,
+    "etp_pts": -18.87,
+    "lag_time_s": null,
+    "curve_rmse_nM": 7.71
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 0,
+   "model": "injury_original",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 0.0,
+    "ic_set": "injury_nominal",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": null,
+    "time_to_peak": null,
+    "peak": 0.5004,
+    "etp": 508.6
+   },
+   "lab_measures": {
+    "lag_time": 1141.0,
+    "time_to_peak": 1380.0,
+    "peak": 12.04,
+    "etp": 12630.0
+   },
+   "model_relative": {
+    "peak": 0.8668,
+    "time_to_peak": null,
+    "etp": 2.577
+   },
+   "lab_relative": {
+    "peak": 7.154,
+    "time_to_peak": 230.0,
+    "etp": 18.08
+   },
+   "error": {
+    "peak_pts": -6.287,
+    "time_to_peak_pts": null,
+    "etp_pts": -15.51,
+    "lag_time_s": null,
+    "curve_rmse_nM": 5.471
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 100,
+   "model": "injury_original_preinc",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 1.0,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 388.8,
+    "time_to_peak": 564.0,
+    "peak": 103.8,
+    "etp": 27400.0
+   },
+   "lab_measures": {
+    "lag_time": 331.9,
+    "time_to_peak": 600.0,
+    "peak": 168.3,
+    "etp": 69850.0
+   },
+   "model_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "lab_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "error": {
+    "peak_pts": 0.0,
+    "time_to_peak_pts": 0.0,
+    "etp_pts": 0.0,
+    "lag_time_s": 56.83,
+    "curve_rmse_nM": 26.74
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 50,
+   "model": "injury_original_preinc",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 0.5,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 452.1,
+    "time_to_peak": 656.0,
+    "peak": 70.75,
+    "etp": 22240.0
+   },
+   "lab_measures": {
+    "lag_time": 423.3,
+    "time_to_peak": 760.2,
+    "peak": 100.9,
+    "etp": 59840.0
+   },
+   "model_relative": {
+    "peak": 68.19,
+    "time_to_peak": 116.3,
+    "etp": 81.17
+   },
+   "lab_relative": {
+    "peak": 59.98,
+    "time_to_peak": 126.7,
+    "etp": 85.68
+   },
+   "error": {
+    "peak_pts": 8.208,
+    "time_to_peak_pts": -10.39,
+    "etp_pts": -4.511,
+    "lag_time_s": 28.79,
+    "curve_rmse_nM": 22.2
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 15,
+   "model": "injury_original_preinc",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 0.15,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 621.2,
+    "time_to_peak": 863.0,
+    "peak": 28.6,
+    "etp": 13470.0
+   },
+   "lab_measures": {
+    "lag_time": 522.6,
+    "time_to_peak": 960.0,
+    "peak": 53.85,
+    "etp": 39850.0
+   },
+   "model_relative": {
+    "peak": 27.56,
+    "time_to_peak": 153.0,
+    "etp": 49.17
+   },
+   "lab_relative": {
+    "peak": 32.0,
+    "time_to_peak": 160.0,
+    "etp": 57.05
+   },
+   "error": {
+    "peak_pts": -4.435,
+    "time_to_peak_pts": -6.986,
+    "etp_pts": -7.873,
+    "lag_time_s": 98.57,
+    "curve_rmse_nM": 13.27
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 5,
+   "model": "injury_original_preinc",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 0.05,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": null,
+    "time_to_peak": 1108.0,
+    "peak": 9.492,
+    "etp": 7347.0
+   },
+   "lab_measures": {
+    "lag_time": 644.6,
+    "time_to_peak": 1100.0,
+    "peak": 29.86,
+    "etp": 24590.0
+   },
+   "model_relative": {
+    "peak": 9.148,
+    "time_to_peak": 196.5,
+    "etp": 26.82
+   },
+   "lab_relative": {
+    "peak": 17.75,
+    "time_to_peak": 183.3,
+    "etp": 35.2
+   },
+   "error": {
+    "peak_pts": -8.597,
+    "time_to_peak_pts": 13.15,
+    "etp_pts": -8.388,
+    "lag_time_s": null,
+    "curve_rmse_nM": 8.554
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 1,
+   "model": "injury_original_preinc",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 0.01,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": null,
+    "time_to_peak": 1489.0,
+    "peak": 1.756,
+    "etp": 2992.0
+   },
+   "lab_measures": {
+    "lag_time": 837.4,
+    "time_to_peak": 1260.0,
+    "peak": 17.63,
+    "etp": 16890.0
+   },
+   "model_relative": {
+    "peak": 1.693,
+    "time_to_peak": 264.0,
+    "etp": 10.92
+   },
+   "lab_relative": {
+    "peak": 10.48,
+    "time_to_peak": 210.0,
+    "etp": 24.18
+   },
+   "error": {
+    "peak_pts": -8.783,
+    "time_to_peak_pts": 54.01,
+    "etp_pts": -13.26,
+    "lag_time_s": null,
+    "curve_rmse_nM": 6.862
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 0,
+   "model": "injury_original_preinc",
+   "scenario": {
+    "variant": "injury_original",
+    "factor": "VIII",
+    "level": 0.0,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": null,
+    "time_to_peak": 2105.0,
+    "peak": 0.5201,
+    "etp": 1422.0
+   },
+   "lab_measures": {
+    "lag_time": 1141.0,
+    "time_to_peak": 1380.0,
+    "peak": 12.04,
+    "etp": 12630.0
+   },
+   "model_relative": {
+    "peak": 0.5013,
+    "time_to_peak": 373.2,
+    "etp": 5.189
+   },
+   "lab_relative": {
+    "peak": 7.154,
+    "time_to_peak": 230.0,
+    "etp": 18.08
+   },
+   "error": {
+    "peak_pts": -6.653,
+    "time_to_peak_pts": 143.2,
+    "etp_pts": -12.89,
+    "lag_time_s": null,
+    "curve_rmse_nM": 5.205
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 100,
+   "model": "injury_corrected",
+   "scenario": {
+    "variant": "injury_corrected",
+    "factor": "VIII",
+    "level": 1.0,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 348.2,
+    "time_to_peak": 522.0,
+    "peak": 106.7,
+    "etp": 27840.0
+   },
+   "lab_measures": {
+    "lag_time": 331.9,
+    "time_to_peak": 600.0,
+    "peak": 168.3,
+    "etp": 69850.0
+   },
+   "model_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "lab_relative": {
+    "peak": 100.0,
+    "time_to_peak": 100.0,
+    "etp": 100.0
+   },
+   "error": {
+    "peak_pts": -1.421e-14,
+    "time_to_peak_pts": 0.0,
+    "etp_pts": -1.421e-14,
+    "lag_time_s": 16.26,
+    "curve_rmse_nM": 28.31
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 50,
+   "model": "injury_corrected",
+   "scenario": {
+    "variant": "injury_corrected",
+    "factor": "VIII",
+    "level": 0.5,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 394.3,
+    "time_to_peak": 595.0,
+    "peak": 74.35,
+    "etp": 22900.0
+   },
+   "lab_measures": {
+    "lag_time": 423.3,
+    "time_to_peak": 760.2,
+    "peak": 100.9,
+    "etp": 59840.0
+   },
+   "model_relative": {
+    "peak": 69.7,
+    "time_to_peak": 114.0,
+    "etp": 82.24
+   },
+   "lab_relative": {
+    "peak": 59.98,
+    "time_to_peak": 126.7,
+    "etp": 85.68
+   },
+   "error": {
+    "peak_pts": 9.721,
+    "time_to_peak_pts": -12.72,
+    "etp_pts": -3.435,
+    "lag_time_s": -28.93,
+    "curve_rmse_nM": 24.76
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 15,
+   "model": "injury_corrected",
+   "scenario": {
+    "variant": "injury_corrected",
+    "factor": "VIII",
+    "level": 0.15,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 506.8,
+    "time_to_peak": 749.0,
+    "peak": 33.27,
+    "etp": 14740.0
+   },
+   "lab_measures": {
+    "lag_time": 522.6,
+    "time_to_peak": 960.0,
+    "peak": 53.85,
+    "etp": 39850.0
+   },
+   "model_relative": {
+    "peak": 31.19,
+    "time_to_peak": 143.5,
+    "etp": 52.95
+   },
+   "lab_relative": {
+    "peak": 32.0,
+    "time_to_peak": 160.0,
+    "etp": 57.05
+   },
+   "error": {
+    "peak_pts": -0.8064,
+    "time_to_peak_pts": -16.51,
+    "etp_pts": -4.099,
+    "lag_time_s": -15.84,
+    "curve_rmse_nM": 14.36
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 5,
+   "model": "injury_corrected",
+   "scenario": {
+    "variant": "injury_corrected",
+    "factor": "VIII",
+    "level": 0.05,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": 695.8,
+    "time_to_peak": 901.0,
+    "peak": 14.44,
+    "etp": 9396.0
+   },
+   "lab_measures": {
+    "lag_time": 644.6,
+    "time_to_peak": 1100.0,
+    "peak": 29.86,
+    "etp": 24590.0
+   },
+   "model_relative": {
+    "peak": 13.54,
+    "time_to_peak": 172.6,
+    "etp": 33.75
+   },
+   "lab_relative": {
+    "peak": 17.75,
+    "time_to_peak": 183.3,
+    "etp": 35.2
+   },
+   "error": {
+    "peak_pts": -4.209,
+    "time_to_peak_pts": -10.69,
+    "etp_pts": -1.454,
+    "lag_time_s": 51.15,
+    "curve_rmse_nM": 8.019
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 1,
+   "model": "injury_corrected",
+   "scenario": {
+    "variant": "injury_corrected",
+    "factor": "VIII",
+    "level": 0.01,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": null,
+    "time_to_peak": 1074.0,
+    "peak": 5.837,
+    "etp": 5950.0
+   },
+   "lab_measures": {
+    "lag_time": 837.4,
+    "time_to_peak": 1260.0,
+    "peak": 17.63,
+    "etp": 16890.0
+   },
+   "model_relative": {
+    "peak": 5.472,
+    "time_to_peak": 205.7,
+    "etp": 21.37
+   },
+   "lab_relative": {
+    "peak": 10.48,
+    "time_to_peak": 210.0,
+    "etp": 24.18
+   },
+   "error": {
+    "peak_pts": -5.003,
+    "time_to_peak_pts": -4.253,
+    "etp_pts": -2.805,
+    "lag_time_s": null,
+    "curve_rmse_nM": 5.25
+   }
+  },
+  {
+   "series": "injury_FVIII",
+   "route": "injury",
+   "factor": "VIII",
+   "level": 0,
+   "model": "injury_corrected",
+   "scenario": {
+    "variant": "injury_corrected",
+    "factor": "VIII",
+    "level": 0.0,
+    "ic_set": "injury_preincubated",
+    "t_end": 3600.0,
+    "n_points": 3601,
+    "overrides": {}
+   },
+   "model_measures": {
+    "lag_time": null,
+    "time_to_peak": 1181.0,
+    "peak": 3.823,
+    "etp": 4901.0
+   },
+   "lab_measures": {
+    "lag_time": 1141.0,
+    "time_to_peak": 1380.0,
+    "peak": 12.04,
+    "etp": 12630.0
+   },
+   "model_relative": {
+    "peak": 3.584,
+    "time_to_peak": 226.2,
+    "etp": 17.6
+   },
+   "lab_relative": {
+    "peak": 7.154,
+    "time_to_peak": 230.0,
+    "etp": 18.08
+   },
+   "error": {
+    "peak_pts": -3.57,
+    "time_to_peak_pts": -3.755,
+    "etp_pts": -0.4803,
+    "lag_time_s": null,
+    "curve_rmse_nM": 3.631
+   }
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+series,route,factor,file,source,notes
+contact_FXI,contact,XI,FXI_Contact_Donnees_TGT.csv,reference/Fig2/FXI_Contact_Donnees_TGT.csv,primary series; FXI-immunodepleted plasma
+contact_FXII,contact,XII,FXII_Contact_Donnees_TGT.csv,reference/Fig2/FXII_Contact_Donnees_TGT.csv,semicolon separated in the original
+contact_FVIII,contact,VIII,FVIII_Contact_Donnees_TGT.csv,reference/Fig2/FVIII_Contact_Donnees_TGT.csv,
+injury_FVIII,injury,VIII,FVIII_FT_Donnees_TGT.csv,reference/Fig6/FVIII_FT_Donnees_TGT.csv,

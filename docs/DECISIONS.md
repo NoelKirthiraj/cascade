@@ -206,3 +206,64 @@ peaks at 57.8 nM at 1635 s. Ours peaks at 57.7 nM at 1677 s, 22% of peak off
 at the steepest point. The Fig 6 curve for the same scenario
 (`FVIII_Butenas_100`) matches ours to 0.4%. So the Fig 5 run used some setting
 the repo doesn't record. We use Fig 6 as the reference and leave this open.
+
+## D15. Measures are taken over the full 60 minute assay
+
+The lab curves run from 0 to 3600 s. The authors simulated only 1000 s
+(corrected contact) or 2500 s (original contact and injury), but their lab
+ETP values in Figs 3 and 7 are areas over the full 3600 s. The trapezoid rule
+over 0 to 3600 s reproduces their lab peak and time-to-peak columns exactly,
+and their lab ETP to within 1 point (`tests/test_measures.py`).
+
+**Decision:** model and lab curves both use the same `measures.compute` over
+0 to 3600 s, so validation simulates to 3600 s. Our model values for
+low-factor cases can therefore differ from the authors' model columns in
+Figs 3 and 7, which used shorter windows. Their model columns also don't
+exactly match their own run files. For example, Fig 3 gives the corrected
+model's peak at 50% FXI as 100.7% of normal, but their `.out` files give
+670.65 / 673.40 = 99.6%. So we compare against curves, not those columns.
+
+## D16. Authors' contact FVIII lab column does not match the lab curves
+
+For the contact FVIII series, the Fig 3 "Experiments" values differ from what
+any measure gives on `FVIII_Contact_Donnees_TGT.csv`. At 15% FVIII, for
+example, time to peak is 114.6 in the table and 128.8 from the curve. The FXI,
+FXII and injury FVIII columns all match. The authors probably used a different
+version of that dataset. We use the published curves.
+
+## D17. Time to peak is undefined when there is no peak
+
+If a curve is still rising at the end of the window (its maximum is the last
+sample) or never rises above 0.1 nM, time to peak is reported as undefined.
+Otherwise the "peak" would just be the end of the assay or numerical noise.
+The same rule applies to lab and model curves.
+
+## D18. Finding: 0% FXI and 0% FXII lab plasmas still make thrombin
+
+Both models make no thrombin at 0% FXI on the contact route. The lab plasma
+still reaches 56% of normal peak and 85% of normal ETP. At 0% FXII the
+corrected model makes none, while the lab reaches 25% of normal peak and 65%
+ETP. The paper's Fig 3 shows the same zeros for the modified model, so this
+isn't a transcription error. The likely reason is that the lab plasmas are
+immunodepleted to "below 1%" activity (paper Section 2.1), not to zero.
+
+**Decision:** report these as known gaps, alongside the FVIII gap in
+CLAUDE.md, and don't tune them away. This matters for the FXI headline: the
+corrected model tracks the lab well from 1% to 50% FXI (peak within 10 points)
+but can't speak to complete FXI absence.
+
+## D19. Baseline validation (2026-11-22)
+
+First full run of `python -m cascade.validate`. Results are in
+`data/validation/REPORT.md` and `validation.json`, committed without
+timestamps so later changes show up in `git diff`. All five documented
+failures of the original models are reproduced, and all five are gone in the
+corrected models. Mean absolute error of relative peak over the deficient
+levels:
+
+| Series | Original | Corrected |
+|---|---|---|
+| contact FXI | 32.5 pts | 16.0 pts (6.0 pts excluding 0%) |
+| contact FXII | 23.3 | 12.7 |
+| contact FVIII | 13.7 | 10.4 |
+| injury FVIII | 7.9 | 4.7 |
