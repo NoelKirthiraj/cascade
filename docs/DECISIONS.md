@@ -94,7 +94,20 @@ substrate in either S1 table or the authors' files, so it gets none.
 
 **Decision:** follow the paper and S1 Text in all four variants. The
 authors' corrected contact runs used Ranc's variant, but on the contact route
-TF starts at 0 and never forms, so the reaction does nothing there. Once the
+TF starts at 0 and never forms, so the reaction does nothing there.
+
+**Result (2026-11-22).** Against the authors' Fig 6 original injury curves
+(`reference/Fig6/FVIII_Butenas_*`), the largest difference is:
+
+| Eq 22 variant | 100% FVIII | 5% FVIII |
+|---|---|---|
+| Paper (our tables) | 0.36% of peak | 0.80% |
+| Ranc's code | 0.08% | 0.06% |
+| YALES2BIO, 5e-7 | 0.37% | 0.81% |
+
+So the authors made their published original curves with Ranc's variant. The
+effect is below 1% and doesn't change any conclusion, so we keep the paper's
+version as decided. The curve tests allow for it with a 1% tolerance. Once the
 solver works we'll also run Ranc's variant against the Fig 6 curves and log
 which one matches.
 
@@ -130,8 +143,11 @@ S1 Text (T1 row 47 and T3 row 44) gives `k-1 = 20.1 s^-1` for
 to both the original and corrected models.
 
 **Decision: 2.1 in both contact tables**, following our order of precedence
-(runs before S1 Text). Treat this as unconfirmed until the original model
-reproduces the Fig 2 curves. If it doesn't, try 20.1 and log the result here.
+(runs before S1 Text).
+
+**Confirmed (2026-11-22).** With 2.1, the original contact model matches the
+authors' Fig 2 curves to within 0.01 to 0.13% of peak. With 20.1 it is off by
+1.1 to 5.1%. So S1 Text has a typo here.
 
 ## D11. Shifted kcat column in S1 T1 rows 29 to 32
 
@@ -159,3 +175,34 @@ mislabels), `AMC` is `MCA` as printed in S1, and `K.inhibited` is `Kinh`.
 The original contact model and both injury models have no published reaction
 list, so they can only be checked through their thrombin curves once the
 solver exists.
+
+## D13. Reproduction of the authors' simulations (2026-11-22)
+
+`tests/test_reproduce_authors.py` runs our models against everything the
+authors published:
+
+| Model | Reference | Largest difference |
+|---|---|---|
+| contact corrected | 18 full runs (`Simulations/Simulation/*/*.out`), all 60 species | under 5e-6 of each species' peak |
+| contact original | 18 thrombin curves (`Fig2/Chatterjee_initial_*`) | 0.81% of peak (0% FXII); most under 0.1% |
+| injury original, nominal TF | 6 thrombin curves (`Fig6/FVIII_Butenas_*`) | 0.80% (see D6) |
+| injury corrected | 6 thrombin curves (`Fig6/Hockin_modified_FVIII/*`) | 0.05% |
+
+This confirms the transcription of all four tables. The documented failures of
+the original models show up in our output just as they do in the authors':
+
+- contact original at 0% FXII: 600 nM thrombin peak at 543 s (phantom
+  clotting). At 0% FXI the model makes no thrombin, so the phantom clotting
+  needs both the FVIIa-only reactions and thrombin activation of FXI.
+- injury original, normal plasma: peak at 1677 s (paper: "after 1600 seconds").
+
+The comparison against lab data and the measure-level failure checks come in
+`validate.py`.
+
+## D14. Fig 5 curve is not reproduced exactly (open)
+
+`reference/Fig5/1200sPeak_pt1_IIa.dat` (original injury model, normal plasma)
+peaks at 57.8 nM at 1635 s. Ours peaks at 57.7 nM at 1677 s, 22% of peak off
+at the steepest point. The Fig 6 curve for the same scenario
+(`FVIII_Butenas_100`) matches ours to 0.4%. So the Fig 5 run used some setting
+the repo doesn't record. We use Fig 6 as the reference and leave this open.
