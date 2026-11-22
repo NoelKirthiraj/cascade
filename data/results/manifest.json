@@ -1,0 +1,288 @@
+{
+ "about": "Precomputed thrombin generation scenarios. Education and research model, not a medical tool.",
+ "source_study": "Ranc et al., PLOS ONE 2023, doi:10.1371/journal.pone.0290531",
+ "units": {
+  "time": "s",
+  "thrombin": "nM",
+  "etp": "nM*s",
+  "relative": "percent of normal"
+ },
+ "measures": {
+  "lag_time": "first time thrombin reaches 10 nM",
+  "time_to_peak": "time of maximum thrombin",
+  "peak": "maximum thrombin",
+  "etp": "area under the thrombin curve from 0 to 3600 s"
+ },
+ "curve": {
+  "t0_s": 0,
+  "step_s": 10,
+  "t_end_s": 3600.0
+ },
+ "levels_pct": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85,
+  90,
+  95,
+  100
+ ],
+ "factors": {
+  "contact": [
+   "XI",
+   "XII",
+   "VIII",
+   "IX",
+   "X",
+   "V",
+   "II"
+  ],
+  "injury": [
+   "VIII",
+   "IX",
+   "X",
+   "V",
+   "II"
+  ]
+ },
+ "primary_factor": "XI",
+ "models": {
+  "contact_original": {
+   "variant": "contact_original",
+   "route": "contact",
+   "corrected": false,
+   "label": "Contact route, original model (Chatterjee 2010)"
+  },
+  "contact_corrected": {
+   "variant": "contact_corrected",
+   "route": "contact",
+   "corrected": true,
+   "label": "Contact route, corrected model (Ranc 2023)"
+  },
+  "injury_original": {
+   "variant": "injury_original",
+   "route": "injury",
+   "corrected": false,
+   "label": "Injury route, original model (Butenas 2004)"
+  },
+  "injury_corrected": {
+   "variant": "injury_corrected",
+   "route": "injury",
+   "corrected": true,
+   "label": "Injury route, corrected model (Ranc 2023)"
+  }
+ },
+ "lab_validated": {
+  "contact": {
+   "XI": {
+    "series": "contact_FXI",
+    "lab_levels_pct": [
+     100,
+     50,
+     15,
+     5,
+     1,
+     0
+    ],
+    "error_vs_lab": {
+     "contact_corrected": {
+      "peak_mae_pts": 16.03,
+      "peak_mae_1to50_pts": 5.992,
+      "time_to_peak_mae_pts": 10.69,
+      "etp_mae_pts": 22.93
+     },
+     "contact_original": {
+      "peak_mae_pts": 32.45,
+      "peak_mae_1to50_pts": 26.52,
+      "time_to_peak_mae_pts": 95.78,
+      "etp_mae_pts": 37.5
+     }
+    }
+   },
+   "XII": {
+    "series": "contact_FXII",
+    "lab_levels_pct": [
+     100,
+     50,
+     15,
+     5,
+     1,
+     0
+    ],
+    "error_vs_lab": {
+     "contact_corrected": {
+      "peak_mae_pts": 12.68,
+      "peak_mae_1to50_pts": 9.558,
+      "time_to_peak_mae_pts": 25.74,
+      "etp_mae_pts": 17.57
+     },
+     "contact_original": {
+      "peak_mae_pts": 23.33,
+      "peak_mae_1to50_pts": 10.59,
+      "time_to_peak_mae_pts": 123.5,
+      "etp_mae_pts": 12.1
+     }
+    }
+   },
+   "VIII": {
+    "series": "contact_FVIII",
+    "lab_levels_pct": [
+     100,
+     50,
+     15,
+     5,
+     1,
+     0
+    ],
+    "error_vs_lab": {
+     "contact_corrected": {
+      "peak_mae_pts": 10.39,
+      "peak_mae_1to50_pts": 8.81,
+      "time_to_peak_mae_pts": 74.92,
+      "etp_mae_pts": 23.47
+     },
+     "contact_original": {
+      "peak_mae_pts": 13.65,
+      "peak_mae_1to50_pts": 9.495,
+      "time_to_peak_mae_pts": 134.2,
+      "etp_mae_pts": 14.9
+     }
+    }
+   }
+  },
+  "injury": {
+   "VIII": {
+    "series": "injury_FVIII",
+    "lab_levels_pct": [
+     100,
+     50,
+     15,
+     5,
+     1,
+     0
+    ],
+    "error_vs_lab": {
+     "injury_corrected": {
+      "peak_mae_pts": 4.662,
+      "peak_mae_1to50_pts": 4.935,
+      "time_to_peak_mae_pts": 9.586,
+      "etp_mae_pts": 2.455
+     },
+     "injury_original": {
+      "peak_mae_pts": 7.924,
+      "peak_mae_1to50_pts": 8.334,
+      "time_to_peak_mae_pts": 10.92,
+      "etp_mae_pts": 13.94
+     },
+     "injury_original_preinc": {
+      "peak_mae_pts": 7.335,
+      "peak_mae_1to50_pts": 7.506,
+      "time_to_peak_mae_pts": 45.55,
+      "etp_mae_pts": 9.385
+     }
+    }
+   }
+  }
+ },
+ "known_gaps": [
+  {
+   "key": "severe_hemophilia_contact",
+   "route": "contact",
+   "factor": "VIII",
+   "levels_pct": [
+    0
+   ],
+   "below_pct": 1,
+   "text": "Severe FVIII deficiency (below 1%) on the contact route is not reproduced"
+  },
+  {
+   "key": "fxi_zero_contact",
+   "route": "contact",
+   "factor": "XI",
+   "levels_pct": [
+    0
+   ],
+   "below_pct": null,
+   "text": "At 0% FXI the lab plasma still makes thrombin; the models make none"
+  },
+  {
+   "key": "fxii_zero_contact",
+   "route": "contact",
+   "factor": "XII",
+   "levels_pct": [
+    0
+   ],
+   "below_pct": null,
+   "text": "At 0% FXII the lab plasma still makes some thrombin; the corrected model makes none"
+  }
+ ],
+ "zero_percent_note": "Lab plasmas labeled 0% are immunodepleted to below 1% activity. A 0% model scenario has none of the factor at all.",
+ "built_from": {
+  "reactions/contact_corrected.csv": "bd3811f12138cc6d67c8f6ffd81396b22aab0d24ac1e1010011ce12ec1072950",
+  "reactions/contact_original.csv": "a3a93ef8d51014a4d801dc1c107d874608f3a50a3555df328aab1b6eb50fcbf3",
+  "reactions/corrections.csv": "417b54f29fc151773cc9d31d6c3e40aa773fd22939999a20ead07f649e387831",
+  "reactions/injury_corrected.csv": "0b023be5035cd64782100473283a4b95b91a5dd680396e4aed923615f2be8ad8",
+  "reactions/injury_original.csv": "ef44242b561757e46af68991a9143c0421010190a2d825693f3c26abb36fc74f",
+  "initial_conditions.csv": "c11251661be5ab84dc172f9b0f73ef0f858257f005092e5a36756e3989e1cdcc"
+ },
+ "files": [
+  "contact_original/XI.json",
+  "contact_original/XII.json",
+  "contact_original/VIII.json",
+  "contact_original/IX.json",
+  "contact_original/X.json",
+  "contact_original/V.json",
+  "contact_original/II.json",
+  "contact_corrected/XI.json",
+  "contact_corrected/XII.json",
+  "contact_corrected/VIII.json",
+  "contact_corrected/IX.json",
+  "contact_corrected/X.json",
+  "contact_corrected/V.json",
+  "contact_corrected/II.json",
+  "injury_original/VIII.json",
+  "injury_original/IX.json",
+  "injury_original/X.json",
+  "injury_original/V.json",
+  "injury_original/II.json",
+  "injury_corrected/VIII.json",
+  "injury_corrected/IX.json",
+  "injury_corrected/X.json",
+  "injury_corrected/V.json",
+  "injury_corrected/II.json",
+  "lab/contact_FXI.json",
+  "lab/contact_FXII.json",
+  "lab/contact_FVIII.json",
+  "lab/injury_FVIII.json"
+ ]
+}

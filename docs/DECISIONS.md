@@ -303,3 +303,48 @@ Findings:
 The product uses the full corrected models as published. Finding 2 is
 reported, not acted on, because picking a subset of corrections to suit one
 series would be tuning.
+
+## D21. No FVII slider
+
+The project rule is that a deficiency scenario scales only the deficient
+factor. For FVII, that leaves the pre-activated FVIIa (0.0667 nM) untouched,
+and the results are misleading:
+
+- **Contact route:** FVII has no effect at all at any level. Tissue factor
+  starts at zero, so FVII has nothing to bind to.
+- **Original injury model:** lower FVII gives *more* thrombin (136% of normal
+  peak at 0%), because FVII competes with FVIIa for tissue factor.
+- **Corrected injury model:** no effect, since all tissue factor starts bound
+  to FVIIa (correction 9).
+
+**Decision:** FVII is not offered as a slider. The model is unchanged.
+Lowering FVIIa along with FVII would break the scaling rule and has no lab
+data to check it against.
+
+## D22. Factors without lab data are flagged as unchecked
+
+The paper has lab curves only for FXI, FXII and FVIII (contact route) and
+FVIII (injury route). The cache also covers FIX, FX, FV and FII, which are in
+the models, but nothing can validate their responses. Some look unlikely
+without being clearly wrong. On the injury route, for example, peak thrombin
+at 20% FX or FV exceeds normal (about 116% for FX). This is consistent with
+weaker TFPI shutdown of TF-FVIIa when there is less FXa, but we can't confirm
+it.
+
+**Decision:** keep these factors and mark them in `manifest.json`
+(`lab_validated` lists only the validated factor and route pairs). The web app
+must label them "not checked against lab data". This narrows the CLAUDE.md
+wording "other factors are modeled in full and validated": they are modeled
+in full, but only FXI, FXII and FVIII are validated.
+
+## D23. Result cache format
+
+`python -m cascade.precompute` solves 37 levels (D8) x 4 models x each
+route's slider factors = 888 scenarios in about 45 s, and writes 3.4 MB to
+`data/results/`. For every scenario it stores the full scenario definition,
+absolute and relative measures (computed on the 1 s solution) and the
+thrombin curve thinned to 10 s steps. The output is byte-identical whatever
+the number of worker processes. `manifest.json` records SHA-256 hashes of
+the reaction tables and initial conditions, and `tests/test_results_cache.py`
+fails when the cache is out of date. The cache is committed so the static web
+app can be served straight from the repo.
