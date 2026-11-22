@@ -1,0 +1,19 @@
+species,contact,injury_nominal,injury_preincubated,source,notes
+VII,6.67,6.67,6.67,Paper:Table1,
+VIIa,0.0667,0.0667,0.0667,Paper:Table1; reference:Simulations/Ext_pathway.in,the Ext .in file flags 0.667 nM in the paper text as a typo; see DECISIONS D7
+X,106.67,106.67,106.67,Paper:Table1,
+IX,60.0,60.0,60.0,Paper:Table1; reference:Simulations/Ext_pathway.in,the Ext .in file flags 6.0 nM in the paper text as a typo; see DECISIONS D7
+II,933.0,933.0,933.0,Paper:Table1,prothrombin
+VIII,0.4667,0.4667,0.4667,Paper:Table1,
+V,13.33,13.33,13.33,Paper:Table1,
+TFPI,1.667,1.667,1.667,Paper:Table1,
+ATIII,2267.0,2267.0,2267.0,Paper:Table1,antithrombin; listed as AT in Table 1
+XII,226.7,,,Paper:Table1,
+PK,300.0,,,Paper:Table1,prekallikrein
+C1inh,1667.0,,,Paper:Table1,C1 inhibitor
+a1AT,30000.0,,,Paper:Table1,alpha-1 antitrypsin
+a2AP,667.0,,,Paper:Table1,alpha-2 antiplasmin
+XI,20.67,,,Paper:Table1,
+BocVPRMCA,6670.0,,,reference:Simulations/Int_pathway_modified.in,fluorogenic substrate; see DECISIONS D5
+TF,,0.001,0,Paper:Table1; Paper:Sec3.2,free tissue factor; nominal 1 pM
+TF=VIIa,,0,0.001,Paper:Sec3.2; Table2:injury:corr9,correction 9: all TF preformed as TF-FVIIa during preincubation; VIIa is not reduced (matches reference/Simulations/Ext_pathway.in)

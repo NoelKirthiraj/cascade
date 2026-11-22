@@ -92,7 +92,9 @@ substrate in either S1 table or the authors' files, so it gets none.
 | Comment in Ext XML, "A Ranc code" | `TF=VIIa=Xa=TFPI` | 5e7 |
 | Ext XML, active line ("YALES2BIO") | `TF=VIIa=Xa + TFPI` | 5e-7 |
 
-**Decision:** follow the paper and S1 Text in both injury variants. Once the
+**Decision:** follow the paper and S1 Text in all four variants. The
+authors' corrected contact runs used Ranc's variant, but on the contact route
+TF starts at 0 and never forms, so the reaction does nothing there. Once the
 solver works we'll also run Ranc's variant against the Fig 6 curves and log
 which one matches.
 
@@ -119,3 +121,41 @@ The paper models no drugs. This preset is shown as a lowered FXI level, using
 the same deficiency scaling as the other presets. The UI says plainly that this
 is a simplification. No new inhibitor reactions are added, since the paper
 gives nothing to check them against.
+
+## D10. Xa-FVIII complex dissociation is 2.1 s^-1, not 20.1
+
+S1 Text (T1 row 47 and T3 row 44) gives `k-1 = 20.1 s^-1` for
+`Xa + VIII <-> Xa=VIII`. The authors' XML and all their run outputs use
+`2.1`. Table 2 lists no change to this reaction, so the same value should apply
+to both the original and corrected models.
+
+**Decision: 2.1 in both contact tables**, following our order of precedence
+(runs before S1 Text). Treat this as unconfirmed until the original model
+reproduces the Fig 2 curves. If it doesn't, try 20.1 and log the result here.
+
+## D11. Shifted kcat column in S1 T1 rows 29 to 32
+
+In the S1 PDF, the kcat values for the FXII and kallikrein reactions are
+printed one row too high. Read literally, `XII -> XIIa` would get a kcat of
+0.033 and row 32 would get none. The authors' runs assign them as follows,
+and we do the same:
+
+| Row | Reaction | kcat |
+|---|---|---|
+| 30 | `XIIa + XII -> XIIa + XIIa` | 0.033 s^-1 |
+| 31 | `XIIa + PK -> XIIa + K` | 40 s^-1 |
+| 32 | `XII + K -> XIIa + K` | 5.7 s^-1 |
+
+## D12. Transcription check against the authors' runs
+
+`tests/test_tables.py` expands `contact_corrected.csv` into its 73 elementary
+steps and compares each one with the reaction list printed in
+`reference/Simulations/Simulation/FXI/Int_pathway_modified_FXI100.out`. All 72
+steps match in species, form and rate (to 1e-9 relative). The 73rd is the D6
+reaction. Only the species names differ from the authors' files: `alpha1AT` is
+`a1AT`, `alpha2AT` is `a2AP` (alpha-2 antiplasmin, which their code
+mislabels), `AMC` is `MCA` as printed in S1, and `K.inhibited` is `Kinh`.
+
+The original contact model and both injury models have no published reaction
+list, so they can only be checked through their thrombin curves once the
+solver exists.

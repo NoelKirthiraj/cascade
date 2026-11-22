@@ -1,0 +1,49 @@
+id,reactants,products,kind,k_forward,k_reverse,kcat,km,source,notes
+C01,TF + VII,TF=VII,mass_action,3.2e6,3.1e-3,,,S1Text:T1:row1,
+C02,TF + VIIa,TF=VIIa,mass_action,2.3e7,3.1e-3,,,S1Text:T1:row2,
+C03,TF=VIIa + VII,TF=VIIa + VIIa,mass_action,4.4e5,,,,S1Text:T1:row3,
+C04,Xa + VII,Xa + VIIa,mass_action,1.3e7,,,,S1Text:T1:row4,
+C05,IIa + VII,IIa + VIIa,mass_action,2.3e4,,,,S1Text:T1:row5,
+C06,TF=VIIa + X,TF=VIIa=Xa,enzymatic_complex,2.5e7,1.05,6,,S1Text:T1:row6,catalytic step yields the product complex TF=VIIa=Xa
+C07,TF=VIIa + Xa,TF=VIIa=Xa,mass_action,2.2e7,19,,,S1Text:T1:row7,
+C08,TF=VIIa + IX,TF=VIIa + IXa,enzymatic_complex,1.0e7,2.4,1.8,,S1Text:T1:row8,
+C09,II + Xa,IIa + Xa,mass_action,7.5e3,,,,S1Text:T1:row9,
+C10,IIa + VIII,IIa + VIIIa,mass_action,2.0e7,,,,S1Text:T1:row10,
+C11,VIIIa + IXa,IXa=VIIIa,mass_action,1.0e7,5.0e-3,,,S1Text:T1:row11,
+C12,IXa=VIIIa + X,IXa=VIIIa + Xa,enzymatic_complex,1.0e8,1.0e-3,8.2,,S1Text:T1:row12,
+C13,VIIIa,VIIIa1 + VIIIa2,mass_action,6.0e-3,2.2e4,,,S1Text:T1:row13,
+C14,IXa=VIIIa=X,IXa + X + VIIIa1 + VIIIa2,mass_action,1.0e-3,,,,S1Text:T1:row14,
+C15,IXa=VIIIa,IXa + VIIIa1 + VIIIa2,mass_action,1.0e-3,,,,S1Text:T1:row15,
+C16,IIa + V,IIa + Va,mass_action,2.0e7,,,,S1Text:T1:row16,
+C17,Xa + Va,Xa=Va,mass_action,4.0e8,0.2,,,S1Text:T1:row17,
+C18,Xa=Va + II,Xa=Va + mIIa,enzymatic_complex,1.0e8,103,63.5,,S1Text:T1:row18,
+C19,Xa=Va + mIIa,Xa=Va + IIa,mass_action,1.5e7,,,,S1Text:T1:row19,
+C20,Xa + TFPI,Xa=TFPI,mass_action,9.0e5,3.6e-4,,,S1Text:T1:row20,
+C21,TF=VIIa=Xa + TFPI,TF=VIIa=Xa=TFPI,mass_action,3.2e8,1.1e-4,,,S1Text:T1:row21,
+C22,TF=VIIa + Xa=TFPI,TF=VIIa=Xa + TFPI,mass_action,5.0e7,,,,S1Text:T1:row22; Paper:Eq22,see DECISIONS D6; inert here since TF stays 0 on the contact route
+C23,Xa + ATIII,Xa=ATIII,mass_action,1.5e3,,,,S1Text:T1:row23,
+C24,mIIa + ATIII,mIIa=ATIII,mass_action,7.1e3,,,,S1Text:T1:row24,
+C25,IXa + ATIII,IXa=ATIII,mass_action,4.9e2,,,,S1Text:T1:row25,
+C26,IIa + ATIII,IIa=ATIII,mass_action,7.1e3,,,,S1Text:T1:row26,
+C27,TF=VIIa + ATIII,TF=VIIa=ATIII,mass_action,2.3e2,,,,S1Text:T1:row27,
+C28,BocVPRMCA + IIa,BocVPR + MCA + IIa,enzymatic_complex,1.0e8,6.1e3,53.8,,S1Text:T1:row28,fluorogenic assay substrate; see DECISIONS D5
+C29,XII,XIIa,mass_action,5.0e-4,,,,S1Text:T1:row29,contact activation of FXII by the assay reagent
+C30,XIIa + XII,XIIa + XIIa,enzymatic_complex,1.0e8,750,3.3e-2,,S1Text:T1:row30,kcat printed one row up in the S1 PDF; see DECISIONS D11
+C31,XIIa + PK,XIIa + K,enzymatic_complex,1.0e8,3.6e3,40,,S1Text:T1:row31,kcat printed one row up in the S1 PDF; see DECISIONS D11
+C32,XII + K,XIIa + K,enzymatic_complex,1.0e8,45.3,5.7,,S1Text:T1:row32,kcat printed one row up in the S1 PDF; see DECISIONS D11
+C33,PK + K,K + K,mass_action,2.7e4,,,,S1Text:T1:row33,
+C34,K,Kinh,mass_action,1.1e-2,,,,S1Text:T1:row34,kallikrein inactivation
+C36,XIIa + C1inh,XIIa=C1inh,mass_action,3.6e3,,,,S1Text:T1:row36,
+C37,XIIa + ATIII,XIIa=ATIII,mass_action,21.6,,,,S1Text:T1:row37,
+C38,XI + IIa,XIa + IIa,enzymatic_complex,1.0e8,5,1.3e-4,,S1Text:T1:row38,thrombin activation of FXI
+C39,XIIa + XI,XIIa + XIa,enzymatic_complex,1.0e8,200,5.7e-4,,S1Text:T1:row39,
+C40,XIa + XI,XIa + XIa,mass_action,3.19e6,,,,S1Text:T1:row40,S1 draws a complex but gives only k1; treated as one mass-action step as in the authors' code
+C41,XIa + ATIII,XIa=ATIII,mass_action,3.2e2,,,,S1Text:T1:row41,
+C42,XIa + C1inh,XIa=C1inh,mass_action,1.8e3,,,,S1Text:T1:row42,
+C43,XIa + a1AT,XIa=a1AT,mass_action,1.0e2,,,,S1Text:T1:row43,
+C44,XIa + a2AP,XIa=a2AP,mass_action,4.3e3,,,,S1Text:T1:row44,
+C45,XIa + IX,XIa + IXa,enzymatic_complex,1.0e8,41,7.7,,S1Text:T1:row45,
+C46,IXa + X,IXa + Xa,enzymatic_complex,1.0e8,0.64,7.0e-4,,S1Text:T1:row46,
+C47,Xa + VIII,Xa + VIIIa,enzymatic_complex,1.0e8,2.1,0.023,,S1Text:T1:row47; reference:Simulations/*.out,S1 prints k-1 = 20.1; authors' runs use 2.1; see DECISIONS D10
+C48,VIIa + IX,VIIa + IXa,enzymatic_complex,1.0e8,0.9,3.6e-5,,S1Text:T1:row48; Paper:Eq1,TF-independent FVIIa activity; removed by correction 1
+C49,VIIa + X,VIIa + Xa,enzymatic_complex,1.0e8,210,1.6e-6,,S1Text:T1:row49; Paper:Eq2,TF-independent FVIIa activity; removed by correction 1
