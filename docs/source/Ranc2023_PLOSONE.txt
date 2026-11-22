@@ -1,0 +1,825 @@
+PLOS ONE
+
+                                                       RESEARCH ARTICLE
+
+                                                       Critical evaluation of kinetic schemes for
+                                                       coagulation
+                                                       Alexandre Ranc1, Salome Bru2, Simon Mendez3, Muriel Giansily-Blaizot1, Franck Nicoud3,
+                                                       Rodrigo Méndez Rojano ID3*
+                                                       1 Department of Haematology Biology, CHU, Univ Montpellier, Montpellier, France, 2 Polytech, Univ
+                                                       Montpellier, Montpellier, France, 3 IMAG, Univ Montpellier, CNRS, Montpellier, France
+
+                                                       * fsae.unam.rodrigo@gmail.com
+
+
+a1111111111
+a1111111111                                            Abstract
+a1111111111
+a1111111111                                            Two well-established numerical representations of the coagulation cascade either initiated
+a1111111111                                            by the intrinsic system (Chatterjee et al., PLOS Computational Biology 2010) or the extrinsic
+                                                       system (Butenas et al., Journal of Biological Chemistry, 2004) were compared with thrombin
+                                                       generation assays under realistic pathological conditions. Biochemical modifications such
+                                                       as the omission of reactions not relevant to the case studied, the modification of reactions
+    OPEN ACCESS                                        related to factor XI activation and auto-activation, the adaptation of initial conditions to the
+Citation: Ranc A, Bru S, Mendez S, Giansily-Blaizot
+                                                       thrombin assay system, and the adjustment of some of the model parameters were neces-
+M, Nicoud F, Méndez Rojano R (2023) Critical          sary to align in vitro and in silico data. The modified models are able to reproduce thrombin
+evaluation of kinetic schemes for coagulation.         generation for a range of factor XII, XI, and VIII deficiencies, with the coagulation cascade
+PLoS ONE 18(8): e0290531. https://doi.org/
+                                                       initiated either extrinsically or intrinsically. The results emphasize that when existing models
+10.1371/journal.pone.0290531
+                                                       are extrapolated to experimental parameters for which they have not been calibrated, care-
+Editor: Gausal Azam Khan, King Faisal University,
+                                                       ful adjustments are required.
+SAUDI ARABIA
+
+Received: February 14, 2023
+
+Accepted: August 10, 2023
+
+Published: August 28, 2023
+                                                       1 Introduction
+Peer Review History: PLOS recognizes the
+benefits of transparency in the peer review
+                                                       In recent decades, numerical modeling of the coagulation cascade has been used to understand
+process; therefore, we enable the publication of       the complex dynamics of thrombin formation [1–3], to identify coagulation factor interactions
+all of the content of peer review and author           [4], and to investigate the dynamics of thrombus formation in pathological conditions [5, 6].
+responses alongside final, published articles. The         Such numerical models of the coagulation cascade are usually used to shed light on the
+editorial history of this article is available here:   mechanisms leading to clotting disorders. Most of these models aim to reproduce the throm-
+https://doi.org/10.1371/journal.pone.0290531
+                                                       bin generation process, which results from the balance between prothrombin conversion and
+Copyright: © 2023 Ranc et al. This is an open          thrombin inactivation [7]. Thrombin generation can be summarized in vivo with the following
+access article distributed under the terms of the      enzymatic steps based on [8]. Tissue factor (TF) is released by damaged vessels or prothrombo-
+Creative Commons Attribution License, which
+                                                       tic cells including tumor cells, activated mono-nuclear cells, or micro-vesicles. TF forms a
+permits unrestricted use, distribution, and
+reproduction in any medium, provided the original
+                                                       complex with activated factor (F) VII (FVIIa) and activates FX either directly or indirectly
+author and source are credited.                        through FIX. Then, FXa activates the prothrombin into the key thrombin factor. Prothrombin
+                                                       conversion is self-regulated. Thrombin activates FXI and both the co-factors VIII and V of fac-
+Data Availability Statement: All experimental and
+simulation data are available at Github Repository
+                                                       tors IX and X, respectively, creating feedback loops that increase its generation leading to a
+at https://github.com/rodrigomrxvi/                    thrombin burst. In parallel, thrombin cleaves the fibrinogen into fibrin monomers forming an
+CriticalEvaluationCoagulation.                         unstable network which is subsequently stabilized by activated FXIII. On the other hand, the
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                                    1 / 16
+PLOS ONE                                                                                                 Critical evaluation of kinetic schemes for coagulation
+
+
+
+Funding: RMR was supported by Consejo Nacional        coagulation cascade can also be triggered by the contact activation system as a result of the
+de Ciencia y Tecnologı́a (CONACyT) (https://          interactions of FXII, kininogen, and prekallikrein with negatively charged surfaces. This coag-
+conacyt.mx/), Mexico scholarship and the LabEx
+                                                      ulation route, also known as the intrinsic pathway, was historically neglected due to the
+Numev (convention ANR-10-LABX-20). FN was
+awarded by the Agence Nationale de la Recherche       absence of clinical phenotype in cases of FXII deficiency but has now a renewed interest due to
+(ANR) (the French National Research Agency)           promising anti-FXI and anti-FXII drugs to limit thrombosis in situations where blood meets
+under the "Investissements d’avenir" programme        artificial surfaces of medical devices [9].
+with the reference ANR-16- IDEX-0006 (https://anr.        Recently, numerical models of the coagulation cascade have been used to shed light on
+fr/). The funders had no role in study design, data
+                                                      mechanisms leading to clotting disorders. For example, Link et al. [10, 11] performed a global
+collection and analysis, decision to publish, or
+preparation of the manuscript.
+                                                      sensitivity analysis using the coagulation model of Kuharsky and Fogelson [12] that led to the
+                                                      identification of FV as a key modifier of thrombin generation among patients with hemophilia
+Competing interests: The authors have declared
+                                                      A. Their results were confirmed later with additional experimental assays highlighting the
+that no competing interests exist.
+                                                      value of using the numerical model to build a synthetic data set in order to test specific hypoth-
+                                                      eses. Another examples of modeling coagulation disorders are the studies by Brummel-Ziedins
+                                                      et al. [13] who developed a model for FVII deficiency, and that of Anand et al. [14], in which
+                                                      the authors examined protein C and antithrombin deficiencies by comparing their results to
+                                                      thrombin generation experiments initiated by the TF-VIIa complex [15]. Models have also
+                                                      been used to study new treatment strategies that would be further assessed in vitro. For
+                                                      instance, Burghaus et al. [16] and Brummel-Ziedins et al. [17] investigated the rivaroxaban
+                                                      effects. Adams et al. [18] and recently Zavyalova et al. [19] worked on the possible outcomes of
+                                                      direct thrombin inhibitors.
+                                                          Despite great progress in thrombin formation simulations, a direct comparison between
+                                                      numerical models and in vitro experiments is frequently inappropriate since the models are
+                                                      constructed for specific and ideal conditions, as pointed out by Link et al. [11, 20]. A great
+                                                      example of this issue is the study by Chelle et al. [21] in which five coagulation models are
+                                                      used to predict thrombin formation under relevant clinical scenarios. They found that the pre-
+                                                      dictive capabilities of the models were far from acceptable and needed an additional optimiza-
+                                                      tion step using genetic algorithms to adapt kinetic parameters and reproduce in vitro data. In
+                                                      particular, they suggested that performing patient-specific optimization is needed to obtain
+                                                      accurate model predictions. However, if each new application requires patient-specific calibra-
+                                                      tion, the global functionality of the model is reduced.
+                                                          A further challenge of numerical models is related to the uncertainty of input parameters
+                                                      (such as reaction rates and initial concentrations). This uncertainty is linked to lack of experi-
+                                                      mental standardization when characterizing reaction rate values [20]. Therefore, it is not sur-
+                                                      prising to find reaction rate values spanning several orders of magnitude for the same
+                                                      coagulation reaction [22]. To avoid this issue, some authors have suggested that instead of try-
+                                                      ing to find a universal set of reactions, reduced coagulation models are enough to reproduce
+                                                      the coagulation dynamics [7, 23, 24]. Nevertheless, a prior calibration step is still needed.
+                                                          A strategy to increase the robustness of coagulation models can be to assess the sensitivity
+                                                      of thrombin formation to coagulation factor deficiencies [2, 3, 25–27]. By doing such sensitiv-
+                                                      ity studies, the robustness of the reaction scheme can be tested more deeply, and the reaction
+                                                      rate values can be tuned in a more relevant way, making sure that the final model is not only
+                                                      able to represent one regime, but rather a whole variety of situations. In addition, predicting
+                                                      thrombin kinetics under pathological conditions (like factor deficiencies) is the ultimate goal
+                                                      of most mathematical models.
+                                                          In the present work, we evaluated two well-established mathematical models of the coagula-
+                                                      tion cascade from Chatterjee et al. [2] for the contact pathway and from Hockin et al. [1] and
+                                                      Butenas et al. [3] for the TF pathway. Three clotting factor deficiencies were studied to investi-
+                                                      gate if the models could reproduce the dynamics of thrombin generation. For each model, the
+                                                      results were compared with experimental data using calibrated automated thrombography
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                                  2 / 16
+PLOS ONE                                                                                     Critical evaluation of kinetic schemes for coagulation
+
+
+
+                                           (CAT) [28]. A range of decreasing concentrations of the coagulation factor FVIII was consid-
+                                           ered in order to represent the hemophilia A condition. In addition, deficient FXII and FXI
+                                           plasmas were used to probe the initiation of the coagulation cascade with the intrinsic path-
+                                           way, which is of special interest to medical devices. To the best of our knowledge, this is the
+                                           first time that these models are tested for a range of deficient FXII, FXI and FVIII plasmas.
+                                           The comparison of numerical and experimental data allowed us to quantify the accuracy of the
+                                           models, identify limitations, and suggest adjustments that improved the predictive capabilities
+                                           of the kinetic schemes.
+                                               Section 2 describes the thrombography assay and computational simulations. Experimental
+                                           and simulation results are presented in Section 3.1 for a range of concentrations of FXII, FXI,
+                                           and FVIII triggered through the intrinsic pathway. Section 3.2 shows the results for the range
+                                           of FVIII concentrations triggered with TF pathway. Finally, the results and the limitations of
+                                           our work are commented in Section 4.
+
+
+                                           2 Materials and methods
+                                           2.1 Ethics statement
+                                           We obtained approval from the Montpellier University Hospital ethics committee (Comité
+                                           Local d’Ethique Recherche, agreement number: IRB-MTP_2023_02_202301342). The need for
+                                           informed consent was waived on the basis that analyses are done on care sample.
+
+
+                                           2.2 Plasma samples
+                                           Samples used to characterize the contact pathway were derived from lyophilized plasmas. To
+                                           avoid inter-individual physiological variations of clotting factor levels, lyophilized Standard
+                                           Human Plasma (SHP1) [Siemens Healthcare, Erlangen, France] constituted of industrial
+                                           pooled citrated platelet poor plasmas (PPP) and obtained from at least one hundred healthy
+                                           donors was used. Lyophilized factor immunodepleted plasmas were industrial pooled citrated
+                                           PPP with a qualified specific factor activity lower than 1% [Siemens Healthcare, Erlangen, Ger-
+                                           many]. According to manufacturer specifications, donors were pretested for PT, APTT, factor
+                                           II, V, VII, VIII, IX, X, XI, XII levels, which were all within the normal range. SHP was diluted
+                                           with lyophilized factor immunodepleted plasmas (FXII, FXI, and FVIII), in order to obtain a
+                                           range of final concentrations from less than 1% to 100% (100%, 50%, 15%, 5%, 1% and < 1%
+                                           treated as 0% from here on). Silica, mixed with rabbit cephalin in STA1-PTT-A1(Stago,
+                                           Asnières-sur-Seine, France), was used to initiate the intrinsic pathway.
+                                               Inherited deficient frozen plasmas were preferred to lyophilized plasmas to assess the TF
+                                           coagulation pathway because of higher values for the thrombin generation assay (TGA)
+                                           parameters. Duchemin et al. [29] highlighted the same difference between the lyophilized and
+                                           immunodepleted haemophiliac plasmas. Frozen plasmas used to assess the TF coagulation
+                                           pathway were derived from a single patient with hemophilia A (Cryopep, Montpellier, France).
+                                           To obtain a range of FVIII concentrations from less than 1% to 100% (100%, 50%, 15%, 5%,
+                                           1% and < 1%), the hemophilia A plasma was picked with increased amounts of “in-house”
+                                           fresh frozen PPP plasmas from seven anonymous residual plasmas tested for normal PT,
+                                           APTT and fibrinogen levels. To avoid any residual platelets, two sequential centrifugations
+                                           were performed at 2250 g at 20 ˚C for 10 minutes. The “in-house” PPP aliquots were stored at
+                                           -80 ˚C. The TF coagulation pathway was triggered using the PPP-Reagent LOW (Thrombinos-
+                                           cope1BV, Maastricht, The Netherlands) containing a final TF concentration of 1pM. Low
+                                           concentrations of TF were chosen to obtain a thrombin generation mainly dependent upon
+                                           feedback activation loops and FVIII and FIX clotting factors [30].
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                      3 / 16
+PLOS ONE                                                                                     Critical evaluation of kinetic schemes for coagulation
+
+
+
+                                           2.3 Calibrated automated measurement of thrombin generation
+                                           Thrombin generation was performed in PPP using Fluoroscan Ascent1(FluCa kit, Thrombi-
+                                           noscope1, Synapse BV, Maastrich, The Netherlands), according to the method described by
+                                           Hemker et al. [28] that measures the thrombin generated thanks to a fluorochrome. 80 μL of
+                                           plasma were mixed with 20 μL of STA1-PTT-A1or PPP reagent LOW, according to the coag-
+                                           ulation pathway tested, and 20 μL of fluorescent reagent FluCa kit. The latter contains the cal-
+                                           cium chloride which is mandatory to activate the coagulation cascade and the Fluo-Substrate
+                                           which is a fluorogenic substrate mixed with the FluoBuffer. Fluorescence intensity was
+                                           detected at wavelengths of 390 nm (excitation filter) and 460 nm (emission filter), every 20 sec-
+                                           onds. Each individual sample was analyzed in triplicate simultaneously with a thrombin cali-
+                                           brator as reference for a stable thrombin activity of approximately 600 nM. The calibrator
+                                           enables the conversion of the fluorescence signal into thrombin concentration. The signal was
+                                           treated to correct inner filtering effects, such as substrate consumption and abnormal plasma
+                                           color. Analyses were conducted on Immulon 2HB round-bottom 96-well plates (Stago—
+                                           Asnières-sur-Seine, France).
+                                              The parameters calculated by Thrombinoscope1software included: (i) endogenous throm-
+                                           bin potential (ETP) to evaluate the overall effect on thrombin generation, (ii) the IIamax which
+                                           corresponds to the largest value of thrombin, (iii) the time to peak (τmax) which is the time
+                                           required to reach IIamax, and (iv) the lag time (τlag) required for the generation of 10 nM of
+                                           thrombin [28]. The physical interpretation of these quantities is provided in Fig 1.
+
+
+                                           2.4 Kinetic schemes and mathematical modeling
+                                           Two coagulation kinetic models were used in the current study. For the sake of simplicity, the
+                                           models of Chatterjee et al. [2] and Butenas et al. [3] are named Int and Ext, respectively, mak-
+                                           ing reference to the intrinsic and extrinsic pathways.
+                                              The models were implemented in python, to solve each biochemical scheme, a set of dif-
+                                           ferential equations was obtained by applying the law of mass action to the biochemical reac-
+                                           tions belonging to each kinetic model. This representation mimics a closed homogeneous
+                                           reactor in which the only mechanisms that influence the dynamics of coagulation factors are
+                                           production and consumption (without diffusive or convective transport of species [31]).
+                                           The system of equations was then computationally solved to obtain the evolution of coagula-
+                                           tion factors in time using the initial conditions displayed in Table 1. Initial conditions were
+                                           computed from the dilutions used in TGA assays. The nominal initial conditions used in the
+                                           study were derived accounting for the dilution steps of the calibrated automated
+                                           thrombinography.
+                                              The Int model was published in 2010 and describes the coagulation triggered by the contact
+                                           pathway [2]. It was built upon the existing model of Hockin et al. [1] with additions concern-
+                                           ing the contact pathway reactions. The model is triggered by contact activation of factor XII.
+                                           Since factor immunodepleted plasmas were collected without corn trypsin inhibitor (CTI), the
+                                           reaction 35 that describes the inhibition of factor XIIa by CTI in Chatterjee et al. [2] was sup-
+                                           pressed. Moreover, since the thrombin generation is the basis of the analysis performed in the
+                                           present study, fibrin-related reactions (# 50 to 57 from [2]) were deleted to save computing
+                                           time without interfering with the thrombin generation. The Ext model was described in the lit-
+                                           erature by Hockin et al. [1] and upgraded in 2004 by Butenas et al. [3] with a supplementary
+                                           reaction that describes the activation of factor X by the activated factor IX (IXa).
+                                              The Int and Ext models were modified to align some reactions and kinetic schemes to the
+                                           studied physiological conditions. The modified formulations were compared with the original
+                                           numerical models and experimental data from TGA. The rationale for each specific
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                      4 / 16
+PLOS ONE                                                                                                    Critical evaluation of kinetic schemes for coagulation
+
+
+
+
+            Fig 1. Variables used for in vitro and in silico comparison: IIamax (peak thrombin concentration), τmax (time to peak), τlag (time to reach 10 nM of
+            thrombin) and ETP (endogenous thrombin potential) for a thrombin formation curve in time.
+            https://doi.org/10.1371/journal.pone.0290531.g001
+
+
+                                                 modification is discussed in Section 3. Both the original and modified kinetic schemes used
+                                                 are listed in the S1 Text.
+
+                                                 2.5 In vitro vs in silico comparison
+                                                 To establish a comprehensive comparison between the in silico and in vitro results, the ETP,
+                                                 IIamax and τmax variables were considered (see Fig 1). Relative values were computed consider-
+                                                 ing the physiological production of thrombin in PPP as a reference. In the case of Figs 3 and 7,
+                                                 these values are used in order to evaluate the general trend for the different concentrations
+                                                 rather than comparisons using the absolute values.
+
+                                                 3 Results
+                                                 3.1 Int model for the contact pathway
+                                                 TGA experiments and simulations using the original Int model were conducted over a range
+                                                 of decreasing concentrations of FXII, FXI, and FVIII. Fig 2 shows the simulation results and
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                                       5 / 16
+PLOS ONE                                                                                              Critical evaluation of kinetic schemes for coagulation
+
+
+
+                                           Table 1. Initial conditions of Int and Ext models, derived from thrombin generation assay dilution. * TF nominal
+                                           value, see Section 3.2.
+                                           Factor           Int Model Initial Concentrations [nM]           Ext Model Initial Concentration [nM]
+                                           VII               6.67                                            6.67
+                                           VIIa              0.0667                                          0.0667
+                                           X                 106.67                                          106.67
+                                           IX                60.0                                            60.0
+                                           II                933.0                                           933.0
+                                           VIII              0.4667                                          0.4667
+                                           V                 13.33                                           13.33
+                                           TFPI              1.667                                           1.667
+                                           AT                2267.0                                          2267.0
+                                           XII               226.7                                           NA
+                                           PK                300.0                                           NA
+                                           C1INH             1667.0                                          NA
+                                           α1AT              30000.0                                         NA
+                                           α2AP              667.0                                           NA
+                                           XI                20.67                                           NA
+                                           TF*               NA                                              0.001
+                                           https://doi.org/10.1371/journal.pone.0290531.t001
+
+
+
+                                           experimental TGA data for plasma with 100%, 15%, and 0% for FXII, FXI and FVIII. Four
+                                           main discrepancies are observed:
+                                           • Numerical data at a concentration of 100% show a delay and steeper rise in thrombin forma-
+                                             tion compared to experimental data.
+                                           • When the concentration is less than 100%, the original model cannot capture the trend
+                                             observed experimentally.
+
+
+
+
+                                           Fig 2. Experimental thrombin formation (from thrombin generation assay) and simulated thrombin formation
+                                           using the original Int model for FXII, FXI and FVIII at 100%, 15%, and 0%.
+                                           https://doi.org/10.1371/journal.pone.0290531.g002
+
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                               6 / 16
+PLOS ONE                                                                                               Critical evaluation of kinetic schemes for coagulation
+
+
+
+                                           • In the simulations with 0% of FXII the coagulation cascade should not start at all, but the
+                                             model predicts thrombin generation.
+                                           • For the low concentration of FVIII (0%) simulated thrombin production is significantly
+                                             larger than experimental data.
+
+
+                                               Fig 3 shows the evolution of relative ETP, IIamax and τmax values for all the FXI, FXII, and
+                                           FVIII concentrations: 0, 1, 5, 15, 50, and 100%. The original and modified numerical model
+                                           results are shown along with the experimental data. It can be observed that for the FXI case
+                                           both ETP and IIamax values predicted by the original model show a descending trend steeper
+                                           than the experimental data. In terms of τmax, the values computed by the original model are
+                                           significantly larger than the experimental data. Looking at FXII, the τmax trend is better cap-
+                                           tured by the original model, however, ETP and IIamax values do not follow the same trend
+                                           observed experimentally for low concentrations of FXII. In addition, undesired thrombin pro-
+                                           duction is observed for FXII 0% concentration. It is worth saying that in vitro thrombin forma-
+                                           tion for FXII and FXI at 0% cases can be explained by the presence of residual amounts of
+                                           coagulation factors in the respective immunodepleted plasmas, however, this should not hap-
+                                           pen numerically. The ETP and IIamax values computed by the original model for FVIII con-
+                                           centrations follow a similar trend as the experimental data, nonetheless, the increased τmax
+                                           values observed experimentally for decreasing concentrations of factor VIII are not observed
+                                           at the same level in the simulation using the original model. The modifications made to
+                                           improve the model are discussed below.
+                                               First, in silico thrombin formation for FXII the 0% concentration should not take place
+                                           since factor FXII activation is the starting point of the coagulation case. The reason for normal,
+                                           yet delayed, thrombin production at 0% concentration relies on the activation of FX and FIX
+                                           by activated FVII (FVIIa), independently of TF, by reactions:
+
+                                                                           VIIa þ IX $ VIIa ¼ IX ! VIIa þ IXa                                              ð1Þ
+
+
+
+
+                                           Fig 3. Evolution of the different parameters (%) for each factor concentration range (%) after contact activation.
+                                           GRAY BAR In silico Thrombin Generation obtained by Int original; RED BAR obtained by Int modified; BLUE BAR
+                                           experimental results. In the 0% experimental case for FXII and FXI thrombin is produced since residual amounts of
+                                           coagulation factors are still present in plasma.
+                                           https://doi.org/10.1371/journal.pone.0290531.g003
+
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                                  7 / 16
+PLOS ONE                                                                                        Critical evaluation of kinetic schemes for coagulation
+
+
+
+
+                                                                          VIIa þ X $ VIIa ¼ X ! VIIa þ Xa                                         ð2Þ
+
+                                           This mechanism was originally proposed by Komiyama et al. [32] and incorporated in the Int
+                                           model. Komiyama et al. used 1% of the total FVII concentration in its activated state in order
+                                           to trigger the reactions and characterize the kinetic rates. The trouble with this rationale is that
+                                           there are at least three forms of FVII: (i) FVII zymogen, (ii) zymogen-like FVII which corre-
+                                           sponds to the 1% circulating activated free form of FVII and (iii) activated FVII which is either
+                                           bound to TF under physiological conditions or unbound in therapeutic contexts correspond-
+                                           ing to the recombinant FVIIa (Novoseven1, Novo Nordisk A/S, Danemark). Reactions (1)
+                                           and (2) do not reflect physiological mechanisms in the absence of circulating TF, but describe
+                                           the non-physiological recombinant FVIIa (Novoseven1) interactions [32]. Therefore, both
+                                           reactions (1) and (2) were deleted in the original and modified Int models. Fig 3 shows that by
+                                           omitting these reactions, simulated thrombin formation at the 0% FXII case is suppressed.
+                                               The activation of FXII due to STA1-PTT-A1reagent was set to k1 = 5 × 103. Since the origi-
+                                           nal value of Chatterjee et al. [2] was fitted to their experimental data, therefore, it is not univer-
+                                           sal for FXII contact activation. This arbitrary increase of the kinetic rate was motivated to
+                                           reduce the τmax value which as shown in Fig 2 lags the experimental data.
+
+                                                                                      XII !XIIa                                                   ð3Þ
+
+                                              The third major modification to the Int model is related to FXI activation mechanisms. In
+                                           the original model, FXI is activated by FXIIa, thrombin and an auto-activation process, respec-
+                                           tively:
+
+                                                                          XIIa þ XI $ XIIa ¼ XI ! XIIa þ XIa                                      ð4Þ
+
+
+
+                                                                            XI þ IIa $ XI ¼ IIa ! XIa þ IIa                                       ð5Þ
+
+
+
+                                                                           XIa þ XI $ XIa ¼ XI ! XIa þ XIa                                        ð6Þ
+
+                                           In vitro FXI activation by thrombin is mainly reported with circulated platelets [33] and inhib-
+                                           ited by fibrinogen [34]. As TGA experiments were performed on platelet poor plasma (PPP),
+                                           reaction (5) was deleted from the model. The work of Gailani and Bronze [34] is referenced in
+                                           the original Int model for reaction (4). Gailani and Bronze [34] stated that the kinetic constants
+                                           were not determined with precision because it exceeded the achievable factor concentration.
+                                           Thus, the kinetic constants involved in FXI activation by FXIIa were modified to improve the
+                                           fit with experimental data (K1 = 7 × 108 M−1 s−1, K−1 = 200 s−1kcat = 0.002 s−1). With the same
+                                           rationale, the kinetic constant of reaction (6) describing the FXI auto-activation was reduced
+                                           to an optimal value of K1 = 0.7975 × 106 M−1 s−1 4-fold lower than the value reported by Kra-
+                                           moroff et al. [33].
+                                               Additional modifications were done regarding the cofactor function of FVIIIa. In silico
+                                           thrombin generation parameters showed a larger pro-coagulant profile compared to in vitro
+                                           data, especially for concentrations of FVIII under 1% (see Figs 2 and 4), suggesting that the
+                                           numerical model overestimated the enzymatic activity of FIXa controlled by reactions (7) and
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                         8 / 16
+PLOS ONE                                                                                                 Critical evaluation of kinetic schemes for coagulation
+
+
+
+
+                                           Fig 4. Thrombin generation (TG) for FVIII concentration range after contact activation the solid line - is the in
+                                           silico data obtained by Int original; the dashed line - - is obtained by Int modified, and • is the experimental data.
+                                           https://doi.org/10.1371/journal.pone.0290531.g004
+
+
+                                           (8).
+                                                              IXa ¼ VIIIa þ X $ IXa ¼ VIIIa ¼ X ! IXa ¼ VIIIa þ Xa                                            ð7Þ
+
+                                                                               IXa þ X $ IXa ¼ X ! IXa þ Xa                                                   ð8Þ
+
+
+                                              The kinetic constants of reaction (7) and (8) were modified to decrease the activation of the
+                                           FX by the unbound FIXa and the intrinsic tenase complex FIXa-FVIIIa. The kinetic constants
+                                           were obtained from Kogan et al. [35] who characterized this reaction focusing on the contact
+                                           system. The aforementioned modifications improved the numerical model predictions of
+                                           ETP, IIamax, and τmax for the three ranges of coagulation factors concentrations as observed in
+                                           Fig 3. The only cases in which modifications reduced the accuracy of the numerical model
+                                           were the ETP and IIamax values for FVIII. To understand better the underlying behavior in the
+                                           FVIII case, thrombin production is presented in Fig 4. Fig 4 shows the thrombin production
+                                           curves for the TGA experiment, Int original, and Int modified simulations. A reduction of the
+                                           pro-coagulant profile can be observed in the modified data, especially for the 1 and 0% cases.
+                                           In addition, τmax has been increased following the trend observed experimentally. The throm-
+                                           bin formation trend for the modified model appears to have a better agreement with experi-
+                                           mental data suggesting that the discrepancy observed in ETP and IIamax values of Fig 3 are not
+                                           indicative of the actual thrombin formation dynamics at low concentrations.
+
+                                           3.2 Ext model for the TF pathway
+                                           Fig 5 compares the original Ext model thrombin formation to experimental TGA considering
+                                           physiological plasma. The simulation results show a delayed and reduced thrombin formation
+                                           compared to the experimental data. This is in line with other numerical studies [21] which
+                                           reported a thrombin peak formation after 1600 seconds for a physiological plasma sample. In
+                                           contrast, our experimental TGA thrombin formation peaks around 550 seconds.
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                                     9 / 16
+PLOS ONE                                                                                              Critical evaluation of kinetic schemes for coagulation
+
+
+
+
+                                      Fig 5. Thrombin formation in a physiological plasma sample. The original Ext model shows a low and delayed thrombin
+                                      generation.
+                                      https://doi.org/10.1371/journal.pone.0290531.g005
+
+
+
+                                                A possible explanation for this observation is that the FVIIa-TF complex formation is inde-
+                                            pendent of calcium concentration and may occur in vitro during the TGA pre-incubation
+                                            phase [36]. In that case, at the beginning of the experimental TGA, the calcium can immedi-
+                                            ately lead to the activation of FX through the FVIIa-TF complex. To verify this hypothesis, the
+                                            FVIIa-TF complex concentration was changed in silico, modifying the initial concentrations of
+                                            FVIIa-TF and TF from 0 pM/1 pM to 1 pM/0 pM in both in-silico models. The former values
+                                            correspond to the nominal value (see Table 1) while the latter correspond to the case where all
+                                            the TF available has been consumed to form the FVIIa-TF complex before the injection of Cal-
+                                            cium at the start of the experiment.
+                                                Thrombin formation curves for the original and modified Ext models, as well as experimen-
+                                            tal TGA data, are displayed in Fig 6 for a range of FVIII concentrations. Remarkable agree-
+                                            ment between the numerical and experimental data is observed when the initial value of the
+                                            FVIIa-TF complex was set to 1 pM.
+                                                Fig 7 shows the relative values of ETP, IIamax, and τmax for the original model setting the
+                                            concentration of FVIIa-TF complex to 1pM, the modified Ext model and experimental data.
+                                            Note that the agreement between the original model with FVIIa-TF = 1 pM and the experi-
+                                            mental values is not good for very small FVIII concentrations (� 1%). This observation could
+                                            be explained by an overestimation of FVIII activity in the Ext model. To explore this hypothe-
+                                            sis and improve the activity of the uncomplexed FIXa, the kinetic constants of Eq (8) were
+                                            modified. An arbitrarily 60 fold increase of the catalytic constant (Kcat = 4.8 × 10−2 s−1 instead
+                                            of Kcat = 8.0 × 10−4 s−1 from [3]). The modified Ext model improved the results remarkably
+                                            for ETP, IIamax and τmax variables for the 5, 1, and 0% concentrations. Table 2 summarizes the
+                                            problems identified to the Int and Ext models and the changes that were introduced.
+
+
+                                            4 Discussion
+                                            Numerical models of the coagulation cascade are capable of capturing complex thrombin for-
+                                            mation dynamics under physiological conditions. However, more work is needed to improve
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                              10 / 16
+PLOS ONE                                                                                             Critical evaluation of kinetic schemes for coagulation
+
+
+
+
+                                           Fig 6. Thrombin generation (TG) for FVIII concentration range after TF activation A: In silico TG obtained by
+                                           the original Ext; B: Obtained by modified Ext; C: Experimental curves.
+                                           https://doi.org/10.1371/journal.pone.0290531.g006
+
+
+                                           their reproducibility and their applicability in different clinical scenarios, as highlighted in the
+                                           recent review by Chung et al. [38]. In the current work, two well known models of the coagula-
+                                           tion cascade were compared with TGA experimental results and proper modifications are sug-
+                                           gested to improve their accuracy. The modifications of the Int model for the contact phase are
+                                           related to excluding reactions that produce spurious delayed thrombin formation due to FVIIa
+
+
+
+
+                                           Fig 7. Evolution of the endogenous thrombin potential (ETP). GRAY BAR In silico ETP obtained by the original Ext
+                                           model with the initial concentration FVIIa-TF complex = 1pM; RED BAR obtained by modified Ext model; BLUE
+                                           BAR experimental results.
+                                           https://doi.org/10.1371/journal.pone.0290531.g007
+
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                             11 / 16
+PLOS ONE                                                                                                    Critical evaluation of kinetic schemes for coagulation
+
+
+Table 2. Modifications performed for Int and Ext models.
+Model                Problems                                                          Changes made
+Chatterjee et al.    • Thrombin generation despite the absence of FXII and FXI          • reactions (2) and (1) were deleted:
+[2]                  • In-silico τmax longer than experimental data                    VIIa+IX$VIIa = IX!VIIa+IXa
+                     • Important thrombin generation decrease when the different FXI   VIIa+X$VIIa = X!VIIa+Xa
+                       rates studied                                                    • Activation of FXII by reagent
+                     • Excessive thrombin generation for low FVIII concentrations      XII ! XIIa (k1 = 5 × 10−4 to k1 = 5 × 10−3)
+                                                                                        • reaction (5) was deleted and kinetic constants of reactions (4) and (6)
+                                                                                          were modified
+                                                                                       XI+IIa$XI = IIa!XIa+IIa (deleted)
+                                                                                       XIIa+XI$XIIa = XI!XIIa+XIa; (K1 = 7 × 108M−1s−1, K−1 = 200s−1kcat =
+                                                                                       0.002 s−1)
+                                                                                       XIa+XI$XIa = XI!XIa+XIa; (K1 = 0.7975 × 106 M−1 s−1)
+                                                                                        • kinetic constants for reactions (7) and (8) reactions were modified
+                                                                                          following [35, 37]
+                                                                                       IXa = VIIIa + X!IXa = VIIIa+Xa; (KM = 0.19 × 10−6 M, kcat = 29 s−1)
+                                                                                       IXa+X!IXa+Xa; (KM = 2 × 10−6 M, kcat = 0.000667 s−1)
+Butenas et al. [3]   • Deficient thrombin generation for low FVIII rate (< 5%)          • Kcat = 4,8 × 10−2 s−1 for reaction:
+                     • Delayed thrombin formation due to preincubation of TF-FVIIa     IXa + X ! Xa + IXa
+                                                                                        • Initial value of the FVIIa-TF complex was set to 1 pM
+
+
+https://doi.org/10.1371/journal.pone.0290531.t002
+
+
+
+
+                                                    activation in the absence of TF. In addition, FXI activation by thrombin was not considered
+                                                    since platelet poor plasma was used in our study. Then, kinetic constants involved in FXI auto-
+                                                    activation and activation by XIIa were fitted to improve the comparison with TGA results.
+                                                    Another modification regarding excessive procoagulant activity by FVIIIa is proposed to
+                                                    reduce the activation of FX by unbounded FIXa and IXa = VIIIa. As pointed outby Kramoroff
+                                                    et al. [33] and Gailani & Broze [34] the values of the kinetic rates are not precise and thus are
+                                                    susceptible to change. COmpared to the existing Ext model, the main modification consisted
+                                                    in introducing 1 pM initial concentration of FVIIa-TF, which is motivated by the formation of
+                                                    complex FVIIa-TF during the incubation phase of the TGA experiment. This adjustment
+                                                    allowed to shorten the delay of thrombin formation. Lakshmanan et al. [39] recently described
+                                                    the same problem of delayed thrombin formation in simulations when compared to experi-
+                                                    mental data. In their study, the issue was overcome by proposing a feedback activation of FXI
+                                                    and a calibration step of kinetic constants. The delayed thrombin formation was also observed
+                                                    in the study of Pisaryuk et al. [40] in which the original Hockin’s model is used to develop a
+                                                    numerical tool to assess individual pharmacokinetic profiles of anticoagulant therapy. Their
+                                                    work showed that simulations differ from the experimental data in terms of lag time and
+                                                    amplitude of the thrombin peak. The authors assumed that these discrepancies were minimal,
+                                                    as the differences were smaller than 15%.
+                                                        In the current work, the modification on the Int and Ext models improved the comparison
+                                                    for ETP, IIamax and τmax overall. In the 100% ‘nominal’ case, the predictions of the original
+                                                    model are fairly good. However, under pathological conditions of FXII, FXI and FVIII deficien-
+                                                    cies, the modifications proposed substantially improved the comparison with the experiments
+                                                    and prevented artificial thrombin formation for the 0% concentration cases. Nevertheless, in
+                                                    the case of FVIII (< 1%) triggered via the Intrinsic pathway, both the original and modified Int
+                                                    models fail to reproduce the ETP, IIamax and τmax. Therefore, improvements to the model
+                                                    should be further considered when looking at patients with severe hemophilia conditions.
+                                                        The role of factor XI in the coagulation cascade is not yet fully understood. Initially set
+                                                    aside in favor of FVIII and FIX, FXI and the contact phase are increasingly taken into consid-
+                                                    eration following the work of Renné et al. in FXII-deficient mice [41] and the search for anti-
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                                       12 / 16
+PLOS ONE                                                                                     Critical evaluation of kinetic schemes for coagulation
+
+
+
+                                           XI and anti-XII anticoagulants [42–44], which would be less hemorrhagic than those currently
+                                           available. In the coagulation models, FXI is not present in the model of Hockin et al. The addi-
+                                           tion of factor XI, and associated reactions as done by Chatterjee et al. [2] induces excessive
+                                           thrombin generation. Lakshmanan et al. [39] made the same observation and presented results
+                                           closer to the assays for low concentrations of tissue factor (0.125 μM and 0.25 μM) by includ-
+                                           ing a feedback activation mechanism of FXI. Nevertheless, the role of FXII is not included in
+                                           their model, and thus cannot be used in bio-material applications. Chen and Diamond [45]
+                                           developed a reduced order model to evaluate the role of FXIa and fibrinogen in thrombin and
+                                           fibrin formation in an open system considering flow transport (both diffusion and convec-
+                                           tion). They highlighted the thrombin-feedback activation of FXIa in thrombin formation
+                                           pointing out again an important role of FXI in the coagulation cascade. As shown in the cur-
+                                           rent work, the model of Hockin et al. responds well to FVIII deficiency. However, due to the
+                                           lack of modeling regarding FXI activity, the results can be misleading, as pointed out by previ-
+                                           ous studies and the current results.
+                                               The proposed modifications to the Int and Ext models are not universal (as shown in reac-
+                                           tion 8 with different values for Int and Ext models) but are well suited for the TGA experimen-
+                                           tal conditions studied. Thus, they can be used as a valuable tool to explore any scenario that
+                                           might be costly experimentally. Since the coagulation model still has limitations linked to
+                                           modeling assumptions, one should be careful when extrapolating the models to open system
+                                           applications such as thrombosis simulations of medical devices or organ scale studies. Consid-
+                                           ering the complexity of kinetic schemes of the coagulation cascade, the authors recommend
+                                           close collaboration between hematologists and modelers when applying coagulation models.
+                                           Continuous validation of coagulation models in complex situations such as pathological cases
+                                           is needed in order to broaden their application scope. This remains a necessary effort towards
+                                           robust and reliable coagulation models that could be used to study coagulation disorders and
+                                           in drug or bio-medical devices development.
+
+
+                                           Supporting information
+                                           S1 Text. Coagulation reaction schemes used in the original and modified models.
+                                           (PDF)
+
+
+                                           Acknowledgments
+                                           The authors would like to thank Prof. Jean-François Schved for his insightful comments.
+
+
+                                           Author Contributions
+                                           Conceptualization: Alexandre Ranc, Muriel Giansily-Blaizot, Franck Nicoud, Rodrigo Mén-
+                                             dez Rojano.
+                                           Data curation: Alexandre Ranc, Salome Bru, Rodrigo Méndez Rojano.
+                                           Formal analysis: Alexandre Ranc, Simon Mendez, Muriel Giansily-Blaizot, Rodrigo Méndez
+                                             Rojano.
+                                           Funding acquisition: Franck Nicoud, Rodrigo Méndez Rojano.
+                                           Investigation: Alexandre Ranc, Franck Nicoud.
+                                           Methodology: Alexandre Ranc, Franck Nicoud.
+                                           Project administration: Simon Mendez.
+
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                     13 / 16
+PLOS ONE                                                                                              Critical evaluation of kinetic schemes for coagulation
+
+
+
+                                           Resources: Simon Mendez, Muriel Giansily-Blaizot, Franck Nicoud.
+                                           Software: Alexandre Ranc, Simon Mendez, Franck Nicoud, Rodrigo Méndez Rojano.
+                                           Supervision: Simon Mendez, Muriel Giansily-Blaizot, Franck Nicoud, Rodrigo Méndez
+                                             Rojano.
+                                           Validation: Alexandre Ranc, Salome Bru, Rodrigo Méndez Rojano.
+                                           Visualization: Salome Bru, Rodrigo Méndez Rojano.
+                                           Writing – original draft: Alexandre Ranc, Rodrigo Méndez Rojano.
+                                           Writing – review & editing: Simon Mendez, Muriel Giansily-Blaizot, Franck Nicoud, Rodrigo
+                                             Méndez Rojano.
+
+
+
+                                           References
+                                             1.   Hockin MF, Jones KC, Everse SJ, Mann KG. model for the stoichiometric regulation of blood coagula-
+                                                  tion. Journal of Biological Chemistry. 2002; 277(21):18322–18333. https://doi.org/10.1074/jbc.
+                                                  M201173200 PMID: 11893748
+                                             2.   Chatterjee MS, Denney WS, Jing H, Diamond SL. Systems biology of coagulation initiation: Kinetics of
+                                                  thrombin generation in resting and activated human blood. PLoS Computational Biology. 2010; 6(9):
+                                                  e1000950. https://doi.org/10.1371/journal.pcbi.1000950 PMID: 20941387
+                                             3.   Butenas S, Orfeo T, Gissel MT, Brummel KE, Mann KG. The significance of circulating factor IXa in
+                                                  blood. Journal of Biological Chemistry. 2004; 279(22):22875–22882. https://doi.org/10.1074/jbc.
+                                                  M400531200 PMID: 15039440
+                                             4.   Mann KG. Is there value in kinetic modeling of thrombin generation? Yes. Journal of Thrombosis and
+                                                  Haemostasis. 2012; 10(8):1463–1469. https://doi.org/10.1111/j.1538-7836.2012.04799.x PMID:
+                                                  22642417
+                                             5.   Biasetti J, Spazzini PG, Swedenborg J, Gasser C. An integrated fluid-chemical model toward modeling
+                                                  the formation of intra-luminal thrombus in abdominal aortic aneurysms. Frontiers in Physiology. 2012; 3
+                                                  (266):1–16. https://doi.org/10.3389/fphys.2012.00266 PMID: 22934022
+                                             6.   Seo JH, Abd T, George RT, Mittal R. coupled chemo-fluidic computational model for thrombogenesis in
+                                                  infarcted left ventricles. American Journal of Physiology—Heart and Circulatory Physiology. 2016; 310
+                                                  (11):H1567–H1582. https://doi.org/10.1152/ajpheart.00855.2015 PMID: 27016582
+                                             7.   Hemker HC, Kerdelo S, K RMW. Is there value in kinetic modeling of thrombin generation? No
+                                                  (unless. . .). Journal of Thrombosis and Haemostasis. 2012; 10(8):1470–1477. https://doi.org/10.1111/j.
+                                                  1538-7836.2012.04802.x PMID: 22650179
+                                             8.   Hoffbrand AV, DP S. Essential Haematology. vol. 1. 6th ed. Wiley-Blackwell; 2011.
+                                             9.   Srivastava P, Gailani D. The rebirth of the contact pathway: a new therapeutic target. Current opinion
+                                                  in hematology. 2020; 27(5):311–319. https://doi.org/10.1097/MOH.0000000000000603 PMID:
+                                                  32740037
+                                           10.    Link KG, Stobb MT, Sorrells MG, Bortot M, Ruegg K, Manco-Johnson MJ, et al. A mathematical model
+                                                  of coagulation under flow identifies factor V as a modifier of thrombin generation in hemophilia A. Jour-
+                                                  nal of Thrombosis and Haemostasis. 2020; 18(2):306–317. https://doi.org/10.1111/jth.14653 PMID:
+                                                  31562694
+                                           11.    Link KG, Stobb MT, Monroe DM, Fogelson AL, Neeves KB, Sindi SSea. Computationally Driven Dis-
+                                                  covery in Coagulation. Arteriosclerosis, Thrombosis, and Vascular Biology. 2021; 41(1):79–86. https://
+                                                  doi.org/10.1161/ATVBAHA.120.314648 PMID: 33115272
+                                           12.    Kuharsky AL, F AL. Surface-mediated control of blood coagulation: the role of binding site densities and
+                                                  platelet deposition. Biophysical Journal. 2001; 80(3):1050–1074. https://doi.org/10.1016/S0006-3495
+                                                  (01)76085-7 PMID: 11222273
+                                           13.    Brummel Ziedins K, Rivard GE, Pouliot RL, Butenas S, Gissel M, Parhami-Seren B, et al. Factor VIIa
+                                                  replacement therapy in factor VII deficiency. Journal of Thrombosis and Haemostasis. 2004; 2
+                                                  (10):1735–1744. https://doi.org/10.1111/j.1538-7836.2004.00922.x PMID: 15456484
+                                           14.    Anand M, Rajagopal K, Rajagopal KR. A model for the formation, growth, and lysis of clots in quiescent
+                                                  plasma. A comparison between the effects of antithrombin III deficiency and protein C deficiency. Jour-
+                                                  nal of Theoretical Biology. 2008; 253(4):725–738. https://doi.org/10.1016/j.jtbi.2008.04.015 PMID:
+                                                  18539301
+
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                              14 / 16
+PLOS ONE                                                                                             Critical evaluation of kinetic schemes for coagulation
+
+
+
+                                           15.   Butenas S, van’t Veer C, KG M. ’Normal’ thrombin generation. Blood. 1999; 94(7):2169–2178. https://
+                                                 doi.org/10.1182/blood.V94.7.2169.419k22_2169_2178 PMID: 10498586
+                                           16.   Burghaus R, Coboeken K, Gaub T, Kuepfer L, Sensse A, Siegmund HUea. Evaluation of the efficacy
+                                                 and safety of rivaroxaban using a computer model for blood coagulation. PLoS ONE. 2011; 4(8):e6669.
+                                                 https://doi.org/10.1371/journal.pone.0017626 PMID: 21526168
+                                           17.   Brummel-Ziedins K. Models for thrombin generation and risk of disease. Journal of Thrombosis and
+                                                 Haemostasis. 2013; 11(s1):212–223. https://doi.org/10.1111/jth.12256 PMID: 23809125
+                                           18.   Adams TE, Everse SJ, M KG. Predicting the pharmacology of thrombin inhibitors. Journal of Thrombo-
+                                                 sis and Haemostasis. 2003; 1(5):1024–1027. https://doi.org/10.1046/j.1538-7836.2003.00127.x PMID:
+                                                 12871372
+                                           19.   Zavyalova EG, Ustinov NB, K AM. Exploring the efficiency of thrombin inhibitors with a quantitative
+                                                 model of the coagulation cascade. FEBS Letters. 2020; 594(6):995–1004. https://doi.org/10.1002/
+                                                 1873-3468.13684 PMID: 31736051
+                                           20.   Link KG, Stobb MT, Di Paola J, Neeves KB, Fogelson AL, Sindi SSea. A local and global sensitivity
+                                                 analysis of a mathematical model of coagulation and platelet deposition under flow. PLoS One. 2018;
+                                                 13(7):1–38. https://doi.org/10.1371/journal.pone.0200917 PMID: 30048479
+                                           21.   Chelle P, Morin C, Montmartin A, Piot M, Cournil M, TP B. Evaluation and Calibration of In Silico Models of
+                                                 Thrombin Generation Using Experimental Data from Healthy and Haemophilic Subjects. Bulletin of Mathe-
+                                                 matical Biology. 2018; 80(8):1989–2025. https://doi.org/10.1007/s11538-018-0440-4 PMID: 29948884
+                                           22.   Belyaev AV, Dunster JL, Gibbins JM, Panteleev MA, V V. Modeling thrombosis in silico: Frontiers, chal-
+                                                 lenges, unresolved problems and milestones. Physics of Life Reviews. 2018; 26-27:57–95. https://doi.
+                                                 org/10.1016/j.plrev.2018.02.005 PMID: 29550179
+                                           23.   Ratto N, Tokarev A, Chelle P, Tardy-Poncet B, Volpert V. Clustering of Thrombin Generation Test Data
+                                                 Using a Reduced Mathematical Model of Blood Coagulation. Acta Biotheoretica. 2020; 68(1):21–43.
+                                                 https://doi.org/10.1007/s10441-019-09372-w PMID: 31853681
+                                           24.   Ratto N, Bouchnita A, Chelle P, Marion M, Panteleev M, Nechipurenko D, et al. Patient-Specific Model-
+                                                 ling of Blood Coagulation. Bulletin of Mathematical Biology. 2021; 83(50):1–31. https://doi.org/10.1007/
+                                                 s11538-021-00890-8 PMID: 33772645
+                                           25.   Danforth CM, Orfeo T, Everse SJ, Mann KG, BZ KE. Defining the Boundaries of Normal Thrombin Gen-
+                                                 eration: Investigations into Hemostasis. PLoS One. 2012; 7(2):e30385. https://doi.org/10.1371/journal.
+                                                 pone.0030385 PMID: 22319567
+                                           26.   Susree M, Anand M. Importance of Initial Concentration of Factor VIII in a Mechanistic Model of In Vitro
+                                                 Coagulation. Acta Biotheoretica. 2018; 66(3):201–212. https://doi.org/10.1007/s10441-018-9329-8
+                                                 PMID: 29761301
+                                           27.   Luan D, Zai M, V JD. Computationally Derived Points of Fragility of a Human Cascade Are Consistent
+                                                 with Current Therapeutic Strategies. PLoS Computational Biology. 2007; 3(7):1347–1359. https://doi.
+                                                 org/10.1371/journal.pcbi.0030142 PMID: 17658944
+                                           28.   Hemker HC, Giesen P, Al Dieri R, Regnault V, De Smedt E, Wagenvoord Rea. Calibrated automated
+                                                 thrombin generation measurement in clotting plasma. Pathophysiology of Haemostasis and Thrombo-
+                                                 sis. 2003; 33(1):4–15. https://doi.org/10.1159/000071636 PMID: 12853707
+                                           29.   Duchemin J, Pan-Petesch B, Arnaud B, Blouch MT, A JF. Influence of coagulation factors and tissue
+                                                 factor concentration on the thrombin generation test in plasma. Thrombosis and Haemostasis. 2008; 99
+                                                 (4):767–773. https://doi.org/10.1160/TH07-09-0581 PMID: 18392335
+                                           30.   Dargaud Y, Béguin S, Lienhart A. Al Dieri R, Trzeciak C, Bordet JC, et al. Evaluation of thrombin gener-
+                                                 ating capacity in plasma from patients with haemophilia A and B. Thrombosis and Haemostasis. 2005;
+                                                 93(3):475–480. https://doi.org/10.1160/TH04-10-0706 PMID: 15735797
+                                           31.   Fogelson AL, N KB. Fluid Mechanics of Blood Clot Formation. Annual Review of Fluid Mechanics.
+                                                 2015; 47(1):377–403. https://doi.org/10.1146/annurev-fluid-010814-014513 PMID: 26236058
+                                           32.   Komiyama Y, Pedersen AH, Kisiel W. Proteolytic Activation of Human Factors IX and X by Recombi-
+                                                 nant Human Factor VIIa: Effects of Calcium, Phospholipids, and Tissue Factor. Biochemistry. 1990; 29
+                                                 (40):9418–9425. https://doi.org/10.1021/bi00492a016 PMID: 2248955
+                                           33.   Kramoroff A, N JM. In vitro factor XI activation mechanism according to an optimized model of activated
+                                                 partial thromboplastin time test. Blood Coagulation and Fibrinolysis. 2001; 12(4):289–299. https://doi.
+                                                 org/10.1097/00001721-200106000-00010 PMID: 11460013
+                                           34.   Gailani D, B GJ. Factor XI activation in a revised model of blood coagulation. Science. 1991; 253
+                                                 (5022):909–912. https://doi.org/10.1126/science.1652157 PMID: 1652157
+                                           35.   Kogan AE, Kardakov DV, K MA. Analysis of the activated partial thromboplastin time test using mathe-
+                                                 matical modeling. Thrombosis Research. 2001; 101(4):299–310. https://doi.org/10.1016/S0049-3848
+                                                 (00)00405-9 PMID: 11248291
+
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                              15 / 16
+PLOS ONE                                                                                                Critical evaluation of kinetic schemes for coagulation
+
+
+
+                                           36.   Ruf W, Kalnik MW, Lund-Hansen T, TS E. Characterization of factor VIII association with tissue factor
+                                                 in solution: High and low affinity calcium binding sites in factor VII contribute to functionally distinct inter-
+                                                 actions. Journal of Biological Chemistry. 1991; 266(24):15719–15725. https://doi.org/10.1016/S0021-
+                                                 9258(18)98469-3 PMID: 1874730
+                                           37.   Rawala-Sheikh R, Ahmad SS, Ashby B, W PN. Kinetics of Coagulation Factor X Activation by Platelet-
+                                                 Bound Factor IXa. Biochemistry. 1990; 29(10):2606–2611. https://doi.org/10.1021/bi00462a025 PMID:
+                                                 2110473
+                                           38.   Chung D, Bakshi S, van der Graaf PH. A Review of Quantitative Systems Pharmacology Models of the
+                                                 Coagulation Cascade: Opportunities for Improved Usability. Pharmaceutics. 2023; 15(3):918. https://
+                                                 doi.org/10.3390/pharmaceutics15030918
+                                           39.   Lakshmanan HHS, Estonilo A, Reitsma SE, Melrose AR, Subramanian J, Zheng TJ, et al. Revised
+                                                 model of the tissue factor pathway of thrombin generation: Role of the feedback activation of FXI. Jour-
+                                                 nal of Thrombosis and Haemostasis. 2022; 20(6):1350–1363. https://doi.org/10.1111/jth.15716 PMID:
+                                                 35352494
+                                           40.   Pisaryuk AS, Povalyaev NM, Poletaev AV, Shibeko AM. Systems Biology Approach for Personalized
+                                                 Hemostasis Correction. Journal of Personalized Medicine. 2022; 12(11). https://doi.org/10.3390/
+                                                 jpm12111903 PMID: 36422079
+                                           41.   Renné T, Pozgajová M, Grüner S, Schuh K, Hu P, Burfeind Pea. Defective thrombus formation in mice
+                                                 lacking coagulation factor XII. The Journal of experimental medicine. 2005; 202(2):271–81. https://doi.
+                                                 org/10.1084/jem.20050664 PMID: 16009717
+                                           42.   Gailani D, Gruber A. Factor XI as a Therapeutic Target. Arteriosclerosis, Thrombosis, and Vascular
+                                                 Biology. 2016; 36(7):1316–1322. https://doi.org/10.1161/ATVBAHA.116.306925 PMID: 27174099
+                                           43.   Worm M, Köhler EC, Panda R, Long A, Butler LM, Stavrou EXea. The factor XIIa blocking antibody
+                                                 3F7: A safe anticoagulant with anti-inflammatory activities. Annals of Translational Medicine. 2015; 3
+                                                 (17):5–9. https://doi.org/10.3978/j.issn.2305-5839.2015.09.07 PMID: 26605293
+                                           44.   Weitz JI, F JC. Factors XI and XII as targets for new anticoagulants. Frontiers in Medicine. 2017; 4
+                                                 (19):1–6. https://doi.org/10.3389/fmed.2017.00019 PMID: 28286749
+                                           45.   Chen J, Diamond SL. Reduced model to predict thrombin and fibrin during thrombosis on collagen/tis-
+                                                 sue factor under venous flow: Roles of γ’-fibrin and factor XIa. PLoS Computational Biology. 2019; 15
+                                                 (8):1–16. https://doi.org/10.1371/journal.pcbi.1007266 PMID: 31381558
+
+
+
+
+PLOS ONE | https://doi.org/10.1371/journal.pone.0290531 August 28, 2023                                                                                   16 / 16
+
