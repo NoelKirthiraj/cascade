@@ -1,0 +1,10 @@
+correction,route,action,target,source,summary
+1,contact,delete_row,C48 C49,Table2:contact; Paper:Sec3.1:Eq1-2,Delete the TF-independent FVIIa reactions (they describe the drug recombinant FVIIa)
+2,contact,use_corrected_row,C29,Table2:contact; Paper:Sec3.1:Eq3; DECISIONS:D1,Faster FXII activation by the assay reagent (5e-4 to 5e-3 per s)
+3,contact,delete_row,C38,Table2:contact; Paper:Sec3.1:Eq5,Delete thrombin activation of FXI (needs platelets; the assay used platelet-poor plasma)
+4,contact,use_corrected_row,C39,Table2:contact; Paper:Sec3.1:Eq4; DECISIONS:D2,New constants for FXI activation by FXIIa
+5,contact,use_corrected_row,C40,Table2:contact; Paper:Sec3.1:Eq6,Slower FXI auto-activation (4-fold lower)
+6,contact,use_corrected_row,C12,Table2:contact; Paper:Sec3.1:Eq7,Weaker FX activation by the FIXa-FVIIIa complex (tenase)
+7,contact,use_corrected_row,C46,Table2:contact; Paper:Sec3.1:Eq8,Weaker FX activation by free FIXa
+8,injury,use_corrected_row,E28,Table2:injury; Paper:Sec3.2,Stronger FX activation by free FIXa (60-fold)
+9,injury,use_ic_set,injury_preincubated,Table2:injury; Paper:Sec3.2,All tissue factor starts bound to FVIIa (forms during assay preincubation)

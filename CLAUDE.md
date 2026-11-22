@@ -51,6 +51,7 @@ tests/
 
 ```bash
 python -m cascade.validate            # full scenario grid vs published data
+python -m cascade.ladder              # apply corrections one at a time, record each
 python -m cascade.precompute          # rebuild data/results/
 pytest
 ```
@@ -81,8 +82,15 @@ moves validation error is a finding, not a nuisance: record it.
    code in `reference/` and record which is right in `docs/DECISIONS.md`.
 2. **Scenario grid resolution.** The study used 0, 1, 5, 15, 50, 100%. For a
    usable slider, propose 1% steps from 0 to 20% and 5% above.
-3. **Known gap.** Severe hemophilia (FVIII < 1%) on the contact route is not
-   reproduced by the original or corrected model. Expected to fail. Do not
-   tune it away.
+3. **Known gaps.** Expected to fail. Do not tune them away. `tests/test_validate.py`
+   asserts they stay open, so closing one is a finding to record.
+   - Severe hemophilia (FVIII < 1%) on the contact route is not reproduced by
+     the original or corrected model.
+   - 0% FXI on the contact route: the lab plasma still reaches about 56% of
+     normal peak thrombin; both models make none (DECISIONS D18).
+   - 0% FXII on the contact route: the lab reaches about 25% of normal peak;
+     the corrected model makes none (DECISIONS D18).
+   The lab "0%" plasmas are immunodepleted to below 1%, not to zero. Say so
+   wherever 0% results are shown.
 
 Log every deviation from the paper in `docs/DECISIONS.md` with a reason.

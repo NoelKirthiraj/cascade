@@ -39,6 +39,7 @@ class Model:
     variant: str
     ic_set: str | None
     label: str
+    corrections: tuple[int, ...] = ()
 
 
 MODELS = {
@@ -75,7 +76,8 @@ def load_lab_curves(filename: str) -> tuple[np.ndarray, dict[int, np.ndarray]]:
 
 def run_model(model: Model, factor: str, level: int):
     sc = Scenario(model.variant, factor=factor, level=level / 100, ic_set=model.ic_set,
-                  t_end=ASSAY_WINDOW_S, n_points=int(ASSAY_WINDOW_S) + 1)
+                  t_end=ASSAY_WINDOW_S, n_points=int(ASSAY_WINDOW_S) + 1,
+                  corrections=model.corrections)
     return sc, solve(sc)
 
 
@@ -91,12 +93,15 @@ def diff(a, b):
     return None if a is None or b is None else a - b
 
 
-def run_grid() -> list[dict]:
+def run_grid(models: dict[str, list[Model]] | None = None) -> list[dict]:
+    models = MODELS if models is None else models
     rows = []
     for s in load_series():
+        if s["route"] not in models:
+            continue
         t_lab, lab = load_lab_curves(s["file"])
         lab_m = {lvl: compute(t_lab, lab[lvl]) for lvl in LEVELS}
-        for model in MODELS[s["route"]]:
+        for model in models[s["route"]]:
             results = {lvl: run_model(model, s["factor"], lvl) for lvl in LEVELS}
             mod_m = {lvl: compute(r.t, r.thrombin) for lvl, (_, r) in results.items()}
             for lvl in LEVELS:
@@ -240,6 +245,7 @@ def summarize(rows) -> list[dict]:
         out.append({
             "series": series, "model": model,
             "peak_mae_pts": mae("peak_pts", deficient),
+            "peak_mae_1to50_pts": mae("peak_pts", [r for r in deficient if r["level"] != 0]),
             "time_to_peak_mae_pts": mae("time_to_peak_pts", deficient),
             "etp_mae_pts": mae("etp_pts", deficient),
             "lag_time_mae_s": mae("lag_time_s", rs),
@@ -301,11 +307,12 @@ def write_report(rows, checks, gaps, summary) -> str:
               "paper Figs 3 and 7. One point (pt) is one percentage point. Mean absolute error "
               "is over the deficient levels (50, 15, 5, 1, 0%). Curve RMSE (root mean square "
               "error) compares absolute thrombin in nM over the 60 minute assay, all levels.", "",
-              "| Series | Model | Peak MAE (pts) | Time to peak MAE (pts) | ETP MAE (pts) | "
-              "Lag time MAE (s) | Curve RMSE (nM) |",
-              "|---|---|---|---|---|---|---|"]
+              "| Series | Model | Peak MAE (pts) | Peak MAE, 1 to 50% (pts) | "
+              "Time to peak MAE (pts) | ETP MAE (pts) | Lag time MAE (s) | Curve RMSE (nM) |",
+              "|---|---|---|---|---|---|---|---|"]
     for s in summary:
         lines.append(f"| {s['series']} | {s['model']} | {fmt(s['peak_mae_pts'])} | "
+                     f"{fmt(s['peak_mae_1to50_pts'])} | "
                      f"{fmt(s['time_to_peak_mae_pts'])} | {fmt(s['etp_mae_pts'])} | "
                      f"{fmt(s['lag_time_mae_s'], 0)} | {fmt(s['curve_rmse_nM'])} |")
     lines.append("")

@@ -8,8 +8,10 @@ from functools import lru_cache
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from cascade.builder import System, build
+from cascade import corrections as corr
+from cascade.builder import System, build, build_from_steps
 from cascade.scenario import Scenario
+from cascade.tables import expand
 
 # Same tolerances as the authors' compute_biochem.py (concentrations in nM).
 RTOL = 1e-10
@@ -34,12 +36,16 @@ class Result:
 
 
 @lru_cache(maxsize=None)
-def system_for(variant: str) -> System:
-    return build(variant)
+def system_for(variant: str, corrections: tuple[int, ...] = ()) -> System:
+    if not corrections:
+        return build(variant)
+    route = variant.split("_")[0]
+    name = f"{variant}+" + ",".join(map(str, corrections))
+    return build_from_steps(name, expand(corr.apply(route, corrections)))
 
 
 def solve(scenario: Scenario) -> Result:
-    system = system_for(scenario.variant)
+    system = system_for(scenario.variant, scenario.corrections)
     t_end = scenario.resolved_t_end
     t_eval = np.linspace(0.0, t_end, scenario.n_points)
     out = solve_ivp(system.rhs, (0.0, t_end), scenario.y0(system), method=METHOD,

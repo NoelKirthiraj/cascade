@@ -33,17 +33,17 @@ These mismatches show up in the paper's own figures for both models. The lab "0%
 
 Errors compare model and lab values expressed as percent of normal plasma, as in paper Figs 3 and 7. One point (pt) is one percentage point. Mean absolute error is over the deficient levels (50, 15, 5, 1, 0%). Curve RMSE (root mean square error) compares absolute thrombin in nM over the 60 minute assay, all levels.
 
-| Series | Model | Peak MAE (pts) | Time to peak MAE (pts) | ETP MAE (pts) | Lag time MAE (s) | Curve RMSE (nM) |
-|---|---|---|---|---|---|---|
-| contact_FVIII | contact_corrected | 10.4 | 74.9 | 23.5 | 80 | 52.0 |
-| contact_FVIII | contact_original | 13.7 | 134.2 | 14.9 | 82 | 60.7 |
-| contact_FXI | contact_corrected | 16.0 | 10.7 | 22.9 | 97 | 60.9 |
-| contact_FXI | contact_original | 32.5 | 95.8 | 37.5 | 230 | 89.9 |
-| contact_FXII | contact_corrected | 12.7 | 25.7 | 17.6 | 81 | 54.5 |
-| contact_FXII | contact_original | 23.3 | 123.5 | 12.1 | 93 | 64.6 |
-| injury_FVIII | injury_corrected | 4.7 | 9.6 | 2.5 | 28 | 14.1 |
-| injury_FVIII | injury_original | 7.9 | 10.9 | 13.9 | 1364 | 22.2 |
-| injury_FVIII | injury_original_preinc | 7.3 | 45.6 | 9.4 | 61 | 13.8 |
+| Series | Model | Peak MAE (pts) | Peak MAE, 1 to 50% (pts) | Time to peak MAE (pts) | ETP MAE (pts) | Lag time MAE (s) | Curve RMSE (nM) |
+|---|---|---|---|---|---|---|---|
+| contact_FVIII | contact_corrected | 10.4 | 8.8 | 74.9 | 23.5 | 80 | 52.0 |
+| contact_FVIII | contact_original | 13.7 | 9.5 | 134.2 | 14.9 | 82 | 60.7 |
+| contact_FXI | contact_corrected | 16.0 | 6.0 | 10.7 | 22.9 | 97 | 60.9 |
+| contact_FXI | contact_original | 32.5 | 26.5 | 95.8 | 37.5 | 230 | 89.9 |
+| contact_FXII | contact_corrected | 12.7 | 9.6 | 25.7 | 17.6 | 81 | 54.5 |
+| contact_FXII | contact_original | 23.3 | 10.6 | 123.5 | 12.1 | 93 | 64.6 |
+| injury_FVIII | injury_corrected | 4.7 | 4.9 | 9.6 | 2.5 | 28 | 14.1 |
+| injury_FVIII | injury_original | 7.9 | 8.3 | 10.9 | 13.9 | 1364 | 22.2 |
+| injury_FVIII | injury_original_preinc | 7.3 | 7.5 | 45.6 | 9.4 | 61 | 13.8 |
 
 Undefined values (n/a) mean the curve never reaches 10 nM (lag time) or has no peak within the assay (time to peak).
 

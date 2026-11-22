@@ -267,3 +267,39 @@ levels:
 | contact FXII | 23.3 | 12.7 |
 | contact FVIII | 13.7 | 10.4 |
 | injury FVIII | 7.9 | 4.7 |
+
+## D20. Effect of each correction (2026-11-22)
+
+The corrections are data in `reactions/corrections.csv`, and
+`python -m cascade.ladder` applies them one at a time. Applying all of a
+route's corrections to its original table gives exactly the corrected table
+(`tests/test_corrections.py`). Full results are in
+`data/validation/CORRECTIONS.md`. Peak errors below are mean absolute
+differences from the lab over 1 to 50%.
+
+Findings:
+
+1. **Correction 4 (new FXIIa to FXI constants) does most of the FXI work.**
+   Applied alone it cuts the FXI peak error from 26.5 to 7.9 points. All
+   seven together reach 6.0.
+2. **Correction 7 is a trade-off.** It brings 0% FVIII from 52% to 11% of
+   normal peak (lab 28%, so it now undershoots). It also moves the FXI error
+   from 4.8 to 6.0 and the FXII error from 4.6 to 9.6 points, compared with
+   corrections 1 to 6. On the FXI series alone, stopping after correction 6
+   fits better than the full corrected model.
+3. **Correction 2 (the disputed FXII rate, D1) barely matters.** Normal-plasma
+   time to peak moves from 163 s to 160 s. Most of the earlier peak comes from
+   correction 4 (157 s to 121 s). The paper credits correction 2 with reducing
+   the time to peak. The 5e-4 vs 5e-3 question therefore has little effect on
+   any result.
+4. **Corrections 1 and 3 each remove phantom clotting at 0% FXII on their
+   own.** The phantom burst needs both the FVIIa-only reactions and thrombin
+   activation of FXI (consistent with D13).
+5. **Injury route: correction 9 fixes timing and correction 8 fixes low
+   FVIII.** Correction 9 alone moves the normal-plasma peak from 1677 s to
+   564 s (lab 600 s). Correction 8 alone raises ETP at 1% FVIII from 5% to 22%
+   of normal (lab 24%).
+
+The product uses the full corrected models as published. Finding 2 is
+reported, not acted on, because picking a subset of corrections to suit one
+series would be tuning.

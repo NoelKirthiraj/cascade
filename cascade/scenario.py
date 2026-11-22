@@ -10,6 +10,7 @@ from dataclasses import asdict, dataclass, field
 
 import numpy as np
 
+from cascade import corrections as corr
 from cascade.builder import System
 from cascade.tables import VARIANTS, load_initial_conditions
 
@@ -35,6 +36,8 @@ class Scenario:
     t_end: float | None = None
     n_points: int = 1001
     overrides: dict = field(default_factory=dict)  # extra {species: nM}, logged
+    # Paper Table 2 correction numbers applied on top of an original scheme.
+    corrections: tuple[int, ...] = ()
 
     def __post_init__(self):
         if self.variant not in VARIANTS:
@@ -43,6 +46,11 @@ class Scenario:
             raise ValueError("level must be between 0 and 1")
         if self.factor is None and self.level != 1.0:
             raise ValueError("level set without a factor")
+        if self.corrections:
+            if not self.variant.endswith("_original"):
+                raise ValueError("corrections apply on top of an original scheme only")
+            object.__setattr__(self, "corrections", tuple(sorted(set(self.corrections))))
+            corr.ic_set_for(self.route, self.corrections)  # validates the numbers
 
     @property
     def route(self) -> str:
@@ -50,7 +58,9 @@ class Scenario:
 
     @property
     def resolved_ic_set(self) -> str:
-        return self.ic_set or DEFAULT_IC_SET[self.variant]
+        if self.ic_set:
+            return self.ic_set
+        return corr.ic_set_for(self.route, self.corrections) or DEFAULT_IC_SET[self.variant]
 
     @property
     def resolved_t_end(self) -> float:
