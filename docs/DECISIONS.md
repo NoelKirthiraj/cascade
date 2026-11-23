@@ -348,3 +348,24 @@ the number of worker processes. `manifest.json` records SHA-256 hashes of
 the reaction tables and initial conditions, and `tests/test_results_cache.py`
 fails when the cache is out of date. The cache is committed so the static web
 app can be served straight from the repo.
+
+## D24. Web app presets and verdict wording (2026-11-22)
+
+Presets (spec section 8), all on the cached grid:
+
+| Preset | FXI | Why |
+|---|---|---|
+| Healthy blood | 100% | baseline |
+| Mild FXI deficiency | 50% | a lab level, so the real curve is shown alongside |
+| Severe FXI deficiency | 5% | a lab level; above the 0% known gap; where the model fits well |
+| On an anti-XI drug | 10% | illustrative only; labeled as a simplification (D9); no lab data |
+
+The page opens on the severe FXI preset (the worked example).
+
+Verdict sentences come from precomputed percent-of-healthy values, sorted
+into plain-English bands in `web/app.js`. Peak at or above 95% reads as
+"about as much", 80 to 95% as "a little less", 50 to 80% as "noticeably less",
+20 to 50% as "much less" and below 20% as "very little". The chart of peak
+thrombin across all levels states the lowest level at which the peak stays
+at or above 90% of healthy. The page does no modeling; to keep it that way,
+the lab files in the cache also carry precomputed percent-of-normal values.

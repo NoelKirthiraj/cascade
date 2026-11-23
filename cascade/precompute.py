@@ -155,13 +155,18 @@ def main(workers: int | None = None) -> int:
 
     for s in load_series():
         t, curves = load_lab_curves(s["file"])
+        lab_m = {lvl: compute(t, curves[lvl]) for lvl in LAB_LEVELS}
         rel = f"lab/{s['series']}.json"
         write_json(RESULTS / rel, {
             "series": s["series"], "route": s["route"], "factor": s["factor"],
             "source": s["source"], "time_s": [r(x) for x in t],
-            "levels": [{"level_pct": lvl, "measures": {k: r(v) for k, v in
-                                                       compute(t, curves[lvl]).to_dict().items()},
-                        "thrombin_nM": [r(x) for x in curves[lvl]]} for lvl in LAB_LEVELS],
+            "levels": [{
+                "level_pct": lvl,
+                "measures": {k: r(v) for k, v in lab_m[lvl].to_dict().items()},
+                "relative_pct": {k: r(relative(getattr(lab_m[lvl], k), getattr(lab_m[100], k)))
+                                 for k in ("lag_time", "time_to_peak", "peak", "etp")},
+                "thrombin_nM": [r(x) for x in curves[lvl]],
+            } for lvl in LAB_LEVELS],
         })
         files.append(rel)
 
