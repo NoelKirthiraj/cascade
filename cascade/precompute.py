@@ -59,6 +59,39 @@ MODELS = {
 CURVE_STEP_S = 10
 SIG = 5  # significant digits kept in the cache
 
+# For the 3D cascade view: how much of each step's active enzyme exists over
+# time. A node is the active factor plus the complexes in which it is still
+# catalytically active. These are display groupings of model species, not
+# chemistry: no rate or reaction is defined here. Values are stored as a
+# fraction of the same group's peak in normal plasma (same model), so the
+# page only maps them to brightness.
+ACTIVITY_GROUPS = {
+    "contact": {
+        "XIIa": ("XIIa", "XIIa=XII", "XIIa=PK", "XIIa=XI"),
+        "XIa": ("XIa", "XIa=IX"),
+        "IXa": ("IXa", "IXa=VIIIa", "IXa=VIIIa=X", "IXa=X"),
+        "VIIIa": ("VIIIa", "IXa=VIIIa", "IXa=VIIIa=X"),
+        "Xa": ("Xa", "Xa=Va", "Xa=Va=II", "Xa=VIII"),
+        "Va": ("Va", "Xa=Va", "Xa=Va=II"),
+        "IIa": ("IIa",),
+    },
+    "injury": {
+        "TF=VIIa": ("TF=VIIa", "TF=VIIa=X", "TF=VIIa=IX", "TF=VIIa=Xa"),
+        "IXa": ("IXa", "IXa=VIIIa", "IXa=VIIIa=X"),
+        "VIIIa": ("VIIIa", "IXa=VIIIa", "IXa=VIIIa=X"),
+        "Xa": ("Xa", "Xa=Va", "Xa=Va=II"),
+        "Va": ("Va", "Xa=Va", "Xa=Va=II"),
+        "IIa": ("IIa",),
+    },
+}
+ACTIVITY_STEP_S = 15
+ACTIVITY_WINDOW_S = {"contact": 1200, "injury": 3600}
+ACTIVITY_SIG = 3
+
+
+def ra(x):
+    return 0.0 if x <= 0 else float(f"{x:.{ACTIVITY_SIG}g}")
+
 
 def r(x):
     if x is None:
@@ -72,8 +105,17 @@ def solve_one(task):
     sc = Scenario(m["variant"], factor=factor, level=level / 100,
                   t_end=ASSAY_WINDOW_S, n_points=int(ASSAY_WINDOW_S) + 1)
     res = solve(sc)
-    every = int(round(CURVE_STEP_S / (res.t[1] - res.t[0])))
-    return task, sc.to_dict(), compute(res.t, res.thrombin), [r(v) for v in res.thrombin[::every]]
+    dt = res.t[1] - res.t[0]
+    every = int(round(CURVE_STEP_S / dt))
+    a_every = int(round(ACTIVITY_STEP_S / dt))
+    a_end = int(round(ACTIVITY_WINDOW_S[m["route"]] / dt)) + 1
+    activity = {}
+    for node, members in ACTIVITY_GROUPS[m["route"]].items():
+        full = sum(res[sp] for sp in members if sp in res.species)
+        # (sampled curve for animation, exact peak from the 1 s solution)
+        activity[node] = (full[:a_end:a_every], float(full.max()))
+    return (task, sc.to_dict(), compute(res.t, res.thrombin),
+            [r(v) for v in res.thrombin[::every]], activity)
 
 
 def file_hashes() -> dict:
@@ -157,6 +199,22 @@ def main(workers: int | None = None) -> int:
             normal = results[(mk, f, 100)][1]
             entries = [entry(*results[(mk, f, lvl)][:2], normal, results[(mk, f, lvl)][2])
                        for lvl in LEVELS]
+            healthy_act = results[(mk, f, 100)][3]
+            act_rel = f"{mk}/{f}.activity.json"
+            write_json(RESULTS / act_rel, {
+                "model": mk, "factor": f, "route": m["route"],
+                "nodes": list(ACTIVITY_GROUPS[m["route"]]),
+                "step_s": ACTIVITY_STEP_S, "t_end_s": ACTIVITY_WINDOW_S[m["route"]],
+                "units": "fraction of the same node's peak in normal plasma",
+                "levels": [{
+                    "level_pct": lvl,
+                    "peak": {node: ra(pk / healthy_act[node][1])
+                             for node, (_, pk) in results[(mk, f, lvl)][3].items()},
+                    "activity": {node: [ra(v / healthy_act[node][1]) for v in arr]
+                                 for node, (arr, _) in results[(mk, f, lvl)][3].items()},
+                } for lvl in LEVELS],
+            })
+            files.append(act_rel)
             rel = f"{mk}/{f}.json"
             write_json(RESULTS / rel, {"model": mk, "factor": f, "route": m["route"],
                                        "levels": entries})

@@ -168,3 +168,27 @@ export const TERM_NAMES = {
   lab: "Lab measurements",
   immunodepleted: "Immunodepleted plasma",
 };
+
+// ---- The 3D cascade view
+// Node labels for the active form of each factor.
+export const NODE_NAMES = {
+  XIIa: "FXII", XIa: "FXI", IXa: "FIX", VIIIa: "FVIII", Xa: "FX", Va: "FV", IIa: "Thrombin",
+  "TF=VIIa": "TF and FVII",
+};
+// Which node shows the active form of each factor you can change.
+export const FACTOR_NODE = { XII: "XIIa", XI: "XIa", IX: "IXa", VIII: "VIIIa", X: "Xa", V: "Va", II: "IIa" };
+
+export const CASCADE_HELP =
+  "Each glowing ball is one clotting factor in its active, switched-on form. Brighter means more of it. " +
+  "Particles show the signal passing down the chain. Drag to turn the view and press play to run the experiment.";
+
+export const CASCADE_FALLBACK =
+  "The 3D view needs WebGL, which this browser does not offer. The list beside it shows the same numbers.";
+
+// Short labels for the note chips above the main chart.
+export const CAVEAT_LABELS = {
+  gap: "Known gap",
+  unchecked: "Not checked against lab data",
+  simplified: "Simplified preset",
+  labcurves: "About the lab curves",
+};

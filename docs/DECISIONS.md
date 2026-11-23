@@ -384,3 +384,27 @@ were made:
    keep the page free of calculation, the cache stores
    `later_than_normal_s` (lag time and time to peak) for every model and lab
    entry. Differences under 5 s read as "about the same time".
+
+## D26. Redesign: one-viewport app with a 3D cascade view (2026-11-22)
+
+User feedback: the single long scroll felt clunky; they asked for a
+standout, interactive design. The page is now a one-viewport app on desktop:
+the limitation notice and tabs at the top, an always-visible control rail
+(presets, a draggable test tube for the factor level, route and comparisons)
+and four tabs (Experiment, The cascade in 3D, Dose response, Learn). On
+narrow screens it stacks and scrolls.
+
+The 3D view must not be decoration. Each node's glow follows the model's own
+amount of that active factor over time, from new cache files
+(`<model>/<factor>.activity.json`, built by `precompute.py`). A node groups
+the active factor with the complexes in which it is still catalytically active
+(`ACTIVITY_GROUPS`). Values are a fraction of the same node's peak in
+healthy plasma, sampled every 15 s for animation, plus an exact peak from the
+1 s solution for any number shown. Thrombin's exact peak matches the main
+results (tested). The layout and links are a display diagram (activation,
+cofactor help and thrombin feedback), not chemistry. The original model view
+adds the thrombin-to-FXI link that correction 3 removed.
+
+Brightness uses a square-root mapping so small amounts (such as 2% active FXI
+at 5% FXI) stay visible. Labels and the side list give the actual percentages.
+The cache grew from 3.4 MB to 9.0 MB.

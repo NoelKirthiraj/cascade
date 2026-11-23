@@ -45,7 +45,7 @@ def test_limitation_notice_and_gaps_are_in_manifest(manifest):
 def test_cached_entry_matches_a_fresh_solve(model, factor, level):
     d = json.loads((RESULTS / model / f"{factor}.json").read_text())
     cached = next(e for e in d["levels"] if e["level_pct"] == level)
-    _, scenario, measures, curve = solve_one((model, factor, level))
+    _, scenario, measures, curve, _activity = solve_one((model, factor, level))
     assert cached["scenario"] == json.loads(json.dumps(scenario))
     assert cached["thrombin_nM"] == curve
     assert cached["measures"]["peak"] == pytest.approx(measures.peak, rel=1e-4)
