@@ -369,3 +369,18 @@ into plain-English bands in `web/app.js`. Peak at or above 95% reads as
 thrombin across all levels states the lowest level at which the peak stays
 at or above 90% of healthy. The page does no modeling; to keep it that way,
 the lab files in the cache also carry precomputed percent-of-normal values.
+
+## D25. Verdicts describe plasma in a test tube; delays in seconds (2026-11-22)
+
+User feedback: "1.1 times as long to reach its peak" invited the reading that
+50% FXI blood "clots as effectively as normal blood, 10% slower". Two changes
+were made:
+
+1. Verdicts now open with "In this test-tube experiment" and compare against
+   "healthy plasma", not "healthy blood". The model and the lab test describe
+   thrombin made by plasma in a tube, not clotting in a person.
+2. Timing is given as seconds later than healthy ("about 13 s later") instead
+   of a ratio, in the verdict and on the time-to-peak and start-time cards. To
+   keep the page free of calculation, the cache stores
+   `later_than_normal_s` (lag time and time to peak) for every model and lab
+   entry. Differences under 5 s read as "about the same time".

@@ -61,20 +61,36 @@ function duration(s) {
   return r === 0 ? `${m} min` : `${m} min ${r} s`;
 }
 
+// Verdicts say "plasma", not "blood": the model and the lab test describe
+// plasma in a tube, not clotting in a person.
 function amountPhrase(rel) {
-  if (rel >= 105) return "more thrombin than healthy blood";
-  if (rel >= 95) return "about as much thrombin as healthy blood";
-  if (rel >= 80) return "a little less thrombin than healthy blood";
-  if (rel >= 50) return "noticeably less thrombin than healthy blood";
-  if (rel >= 20) return "much less thrombin than healthy blood";
-  return "very little thrombin compared with healthy blood";
+  if (rel >= 105) return "more thrombin than healthy plasma";
+  if (rel >= 95) return "about as much thrombin as healthy plasma";
+  if (rel >= 80) return "a little less thrombin than healthy plasma";
+  if (rel >= 50) return "noticeably less thrombin than healthy plasma";
+  if (rel >= 20) return "much less thrombin than healthy plasma";
+  return "very little thrombin compared with healthy plasma";
 }
 
-function timePhrase(relTime, relPeak) {
-  if (relTime == null) return "";
-  if (relTime <= 105) return " and reaches its peak at about the same time";
-  const join = relPeak >= 95 ? "but" : "and";
-  return ` ${join} takes about ${(relTime / 100).toFixed(1)} times as long to reach its peak`;
+const SAME_TIME_S = 5; // differences smaller than this read as "about the same time"
+
+function when(seconds) {
+  if (seconds == null) return null;
+  if (Math.abs(seconds) < SAME_TIME_S) return "at about the same time";
+  return `about ${duration(Math.abs(seconds))} ${seconds > 0 ? "later" : "earlier"}`;
+}
+
+function laterThanHealthy(seconds) {
+  if (seconds == null) return "n/a";
+  if (Math.abs(seconds) < SAME_TIME_S) return "same as healthy";
+  return `${duration(Math.abs(seconds))} ${seconds > 0 ? "later" : "earlier"} than healthy`;
+}
+
+function timePhrase(laterS, relPeak) {
+  const w = when(laterS);
+  if (w == null) return "";
+  const join = relPeak >= 95 && Math.abs(laterS) >= SAME_TIME_S ? "but" : "and";
+  return ` ${join} reaches its peak ${w}`;
 }
 
 function el(tag, attrs = {}, parent) {
@@ -438,7 +454,7 @@ function drawCurve(view) {
   const toPts = (arr) => arr.slice(0, n).map((v, i) => [(i * step) / 60, v]);
 
   const series = [];
-  if (level !== 100) series.push({ name: "Healthy blood (model)", color: COLORS.ref, dash: "5 4", width: 2, pts: toPts(healthy.thrombin_nM) });
+  if (level !== 100) series.push({ name: "Healthy plasma (model)", color: COLORS.ref, dash: "5 4", width: 2, pts: toPts(healthy.thrombin_nM) });
   if (state.showOriginal) series.push({ name: `Original model, ${shortName(factor)} ${level}%`, color: COLORS.original, dash: "7 4", width: 2.5, pts: toPts(orig.thrombin_nM) });
   series.push({ name: `Corrected model, ${shortName(factor)} ${level}%`, color: COLORS.corrected, width: 2.75, pts: toPts(now.thrombin_nM), main: true });
   const labPts = labLevel
@@ -604,15 +620,18 @@ function curveVerdict(view) {
   const F = shortName(factor);
   const parts = [];
   if (level === 100) {
-    parts.push(`This is healthy blood. In the model, thrombin peaks at ${nM(now.measures.peak)} nM about ${duration(now.measures.time_to_peak)} after clotting starts.`);
+    parts.push(`This is healthy plasma. In this test-tube experiment, the model's thrombin peaks at ${nM(now.measures.peak)} nM about ${duration(now.measures.time_to_peak)} after clotting starts.`);
   } else if ((now.relative_pct.peak ?? 0) < 1) {
-    parts.push(`With ${level}% of the normal ${F}, the model makes almost no thrombin in the hour-long experiment.`);
+    parts.push(`In this test-tube experiment, plasma with ${level}% of the normal ${F} makes almost no thrombin within the hour, according to the model.`);
   } else {
     const relPeak = now.relative_pct.peak;
-    parts.push(`With ${level}% of the normal ${F}, the model makes ${amountPhrase(relPeak)} (${pct(relPeak)} of the healthy peak)${timePhrase(now.relative_pct.time_to_peak, relPeak)}.`);
+    parts.push(`In this test-tube experiment, plasma with ${level}% of the normal ${F} makes ${amountPhrase(relPeak)} (${pct(relPeak)} of the healthy peak)${timePhrase(now.later_than_normal_s.time_to_peak, relPeak)}, according to the model.`);
   }
   const labE = view.labByLevel?.get(level);
-  if (labE && level !== 100) parts.push(`In the lab, plasma with ${level}% ${F} reached ${pct(labE.relative_pct.peak)} of the healthy peak.`);
+  if (labE && level !== 100) {
+    const w = when(labE.later_than_normal_s.time_to_peak);
+    parts.push(`In the lab, plasma with ${level}% ${F} reached ${pct(labE.relative_pct.peak)} of the healthy peak${w ? ` and peaked ${w}` : ""}.`);
+  }
   if (state.showOriginal && level !== 100) {
     parts.push(`The original model gives ${pct(view.orig.get(level).relative_pct.peak)}.`);
   }
@@ -659,9 +678,9 @@ function renderMeasures(view) {
   const F = shortName(factor);
   const cards = [
     { key: "peak", value: nM(now.measures.peak), unit: "nM", rel: now.relative_pct.peak, labRel: labE?.relative_pct.peak },
-    { key: "ttp", value: duration(now.measures.time_to_peak), unit: "", rel: now.relative_pct.time_to_peak, labRel: labE?.relative_pct.time_to_peak },
+    { key: "ttp", value: duration(now.measures.time_to_peak), unit: "", later: now.later_than_normal_s.time_to_peak, labLater: labE?.later_than_normal_s.time_to_peak },
     { key: "etp", value: `${Math.round(now.measures.etp / 60).toLocaleString("en-US")}`, unit: "nM × min", rel: now.relative_pct.etp, labRel: labE?.relative_pct.etp },
-    { key: "lag", value: duration(now.measures.lag_time), unit: "", rel: now.relative_pct.lag_time, labRel: labE?.relative_pct.lag_time },
+    { key: "lag", value: duration(now.measures.lag_time), unit: "", later: now.later_than_normal_s.lag_time, labLater: labE?.later_than_normal_s.lag_time },
   ];
   const wrap = document.getElementById("measures");
   wrap.replaceChildren();
@@ -672,8 +691,10 @@ function renderMeasures(view) {
     const v = el("div", { class: "m-value", text: c.value }, d);
     if (c.unit === "nM") el("span", { class: "m-unit" }, v).appendChild(termButton("nM", "nM"));
     else if (c.unit) el("span", { class: "m-unit", text: c.unit }, v);
-    el("div", { class: "m-rel", text: level === 100 ? "Healthy baseline" : `${pct(c.rel)} of healthy` }, d);
-    if (labE && level !== 100) el("div", { class: "m-lab", text: `Lab, ${F} ${level}%: ${pct(c.labRel)} of healthy` }, d);
+    // Times read as seconds later than healthy; amounts as percent of healthy.
+    const vsHealthy = (rel, later) => ("later" in c ? laterThanHealthy(later) : `${pct(rel)} of healthy`);
+    el("div", { class: "m-rel", text: level === 100 ? "Healthy baseline" : vsHealthy(c.rel, c.later) }, d);
+    if (labE && level !== 100) el("div", { class: "m-lab", text: `Lab, ${F} ${level}%: ${vsHealthy(c.labRel, c.labLater)}` }, d);
   }
 }
 

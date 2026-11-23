@@ -111,6 +111,14 @@ def known_gaps_for_manifest() -> list[dict]:
     return out
 
 
+def later_than_normal(m, normal) -> dict:
+    """Seconds later (positive) or earlier (negative) than normal plasma."""
+    def d(a, b):
+        return None if a is None or b is None else r(a - b)
+    return {"lag_time": d(m.lag_time, normal.lag_time),
+            "time_to_peak": d(m.time_to_peak, normal.time_to_peak)}
+
+
 def entry(scenario, m, normal, curve):
     return {
         "level_pct": round(scenario["level"] * 100),
@@ -122,6 +130,7 @@ def entry(scenario, m, normal, curve):
             "peak": r(relative(m.peak, normal.peak)),
             "etp": r(relative(m.etp, normal.etp)),
         },
+        "later_than_normal_s": later_than_normal(m, normal),
         "thrombin_nM": curve,
     }
 
@@ -165,6 +174,7 @@ def main(workers: int | None = None) -> int:
                 "measures": {k: r(v) for k, v in lab_m[lvl].to_dict().items()},
                 "relative_pct": {k: r(relative(getattr(lab_m[lvl], k), getattr(lab_m[100], k)))
                                  for k in ("lag_time", "time_to_peak", "peak", "etp")},
+                "later_than_normal_s": later_than_normal(lab_m[lvl], lab_m[100]),
                 "thrombin_nM": [r(x) for x in curves[lvl]],
             } for lvl in LAB_LEVELS],
         })
