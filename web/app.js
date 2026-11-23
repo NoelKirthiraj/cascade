@@ -4,7 +4,7 @@
 
 import {
   ABOUT, DEFAULT_PRESET, FACTOR_NAMES, GLOSSARY, LIMITS, NOTICE, PRESETS, ROUTES,
-  SECTIONS, SOURCE, TERM_NAMES,
+  ROUTE_SWITCH_NOTE, SECTIONS, SOURCE, TERM_NAMES,
 } from "./copy.js";
 
 const DATA = new URL("../data/results/", import.meta.url);
@@ -193,12 +193,17 @@ function buildStatic() {
     el("span", { text: r.label }, lab);
     input.addEventListener("change", () => {
       state.route = id;
-      if (!manifest.factors[id].includes(state.factor)) state.factor = manifest.factors[id][0];
+      state.switchNote = null;
+      if (!manifest.factors[id].includes(state.factor)) {
+        const from = state.factor;
+        state.factor = manifest.factors[id][0];
+        state.switchNote = ROUTE_SWITCH_NOTE(shortName(from), ROUTES[id].label, shortName(state.factor));
+      }
       update();
     });
   }
 
-  document.getElementById("factor").addEventListener("change", (e) => { state.factor = e.target.value; update(); });
+  document.getElementById("factor").addEventListener("change", (e) => { state.factor = e.target.value; state.switchNote = null; update(); });
   document.getElementById("level").addEventListener("input", (e) => {
     state.level = manifest.levels_pct[Number(e.target.value)];
     update();
@@ -218,7 +223,7 @@ function buildStatic() {
 
 function applyPreset(id) {
   const p = PRESETS.find((x) => x.id === id);
-  Object.assign(state, { factor: p.factor, level: p.level, route: p.route });
+  Object.assign(state, { factor: p.factor, level: p.level, route: p.route, switchNote: null });
   update();
 }
 
@@ -252,13 +257,15 @@ function syncControls() {
 
   for (const input of document.querySelectorAll('input[name="route"]')) {
     input.checked = input.value === state.route;
-    input.disabled = !manifest.factors[input.value].includes(state.factor) && input.value !== state.route;
   }
   const other = state.route === "contact" ? "injury" : "contact";
   document.getElementById("route-hint").replaceChildren(
     termButton(state.route, `${ROUTES[state.route].label}:`), " ",
     richText(ROUTES[state.route].help +
       (manifest.factors[other].includes(state.factor) ? "" : ` ${shortName(state.factor)} is only in the ${ROUTES[state.route].short} route model.`)));
+  const note = document.getElementById("route-switch-note");
+  note.hidden = !state.switchNote;
+  note.replaceChildren(state.switchNote ? richText(state.switchNote) : "");
 
   document.getElementById("show-original").checked = state.showOriginal;
   document.getElementById("show-lab").checked = state.showLab;

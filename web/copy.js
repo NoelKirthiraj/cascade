@@ -67,9 +67,14 @@ export const ROUTES = {
   injury: {
     label: "Injury route",
     short: "injury",
-    help: "Clotting is started by tissue factor, a protein exposed when a blood vessel is damaged. FXI and FXII are not part of this model.",
+    help: "Clotting is started by tissue factor, a protein exposed when a blood vessel is damaged. This model leaves out FXI and FXII, so it can only change FVIII, FIX, FX, FV and FII.",
   },
 };
+
+// Shown when switching to a route whose model does not include the chosen factor.
+export const ROUTE_SWITCH_NOTE = (from, routeLabel, to) =>
+  `The ${routeLabel.toLowerCase()} model does not include ${from}, so the factor was switched to ${to}. ` +
+  `In real blood, thrombin can switch on ${from} after an injury too. This model, published in 2004, leaves that step out.`;
 
 // Glossary. Keys are referenced in the HTML as data-term="key".
 export const GLOSSARY = {

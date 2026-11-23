@@ -163,6 +163,10 @@ input[type="range"] { width: 100%; accent-color: var(--ink); height: 32px; }
 .seg input:checked + span { background: var(--ink); color: var(--paper); }
 .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 1px; }
 .seg input:disabled + span { opacity: 0.4; cursor: not-allowed; }
+.switch-note {
+  margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; font-size: 15px;
+  background: var(--paper-2); border-left: 3px solid var(--ink); color: var(--ink);
+}
 .check { display: flex; gap: 8px; align-items: baseline; margin: 6px 0; }
 .check input { width: 18px; height: 18px; accent-color: var(--ink); transform: translateY(3px); }
 
