@@ -4,3 +4,6 @@ __pycache__/
 .DS_Store
 .pytest_cache/
 .gstack/
+
+# Local only: contains personal contact details (DECISIONS D27)
+docs/Cascade_Executive_Summary.docx
