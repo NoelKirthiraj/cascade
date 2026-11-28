@@ -1,0 +1,65 @@
+# Publish the static web app to GitHub Pages.
+# Only web/ and the precomputed cache in data/results/ are deployed, at the
+# same relative paths the app expects (web/ reads ../data/results/).
+name: Deploy web app to Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "data/results/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir -p _site/data
+          cp -r web _site/web
+          cp -r data/results _site/data/results
+          rm -f _site/web/README.md
+          touch _site/.nojekyll
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Cascade: a blood clotting experiment</title>
+            <meta http-equiv="refresh" content="0; url=web/">
+            <link rel="canonical" href="web/">
+          </head>
+          <body>
+            <p>Education and research model. Not a medical tool.</p>
+            <p><a href="web/">Open Cascade</a></p>
+          </body>
+          </html>
+          HTML
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

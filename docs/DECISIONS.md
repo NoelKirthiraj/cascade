@@ -408,3 +408,17 @@ adds the thrombin-to-FXI link that correction 3 removed.
 Brightness uses a square-root mapping so small amounts (such as 2% active FXI
 at 5% FXI) stay visible. Labels and the side list give the actual percentages.
 The cache grew from 3.4 MB to 9.0 MB.
+
+## D27. Public repository and GitHub Pages (2026-11-28)
+
+The repository was made public so GitHub Pages can host the web app (free
+plans cannot publish Pages from a private repository). Before publishing,
+`docs/Cascade_Executive_Summary.docx` was removed from every commit because it
+held personal contact details. It stays on disk for local use and is listed
+in `.gitignore`. `.github/workflows/pages.yml` deploys only `web/` and
+`data/results/`, with a root page that redirects to `web/`.
+
+`reference/` (the authors' upstream repository) has no license file. It is
+now public here, with attribution in `docs/SPEC.md` and `reference/README.md`.
+If the authors object or a license turns up that forbids redistribution, remove
+it from the history.
